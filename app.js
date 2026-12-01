@@ -17,6 +17,27 @@ const sourceUrl=url=>/^https:\/\/app\.sfe\.go\.cr\//.test(url||'') ? url : data.
 const valueHtml=value=>C.missing(value)?'<span class="missing">Sin dato publicado</span>':h(value);
 const pestLabel=p=>`${C.missing(p.name)?'Nombre común no informado':p.name} · ${C.missing(p.scientific)?'Nombre científico no informado':p.scientific}`;
 function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,5000);}
+function initUpdatePanel(){
+ const update=data.meta.latestUpdate;
+ if(!update||!update.oldTotals||!update.newTotals)return;
+ const widget=$('update-widget'),panel=$('update-panel'),trigger=$('update-open'),close=$('update-close');
+ const delta=key=>(update.newTotals[key]||0)-(update.oldTotals[key]||0);
+ const signed=n=>`${n>0?'+':''}${fmt(n)}`;
+ const added=(update.addedProducts||[]).map(id=>store.products.get(String(id))).filter(Boolean);
+ const removed=(update.removedProducts||[]).map(item=>typeof item==='string'?item:item.id);
+ const changed=update.changedProducts||[];
+ const list=added.length?`<p><strong>Productos añadidos</strong></p><ul>${added.map(p=>`<li>${h(p.name)} <span>(${h(p.id)})</span></li>`).join('')}</ul>`:'';
+ const other=[];
+ if(removed.length)other.push(`${fmt(removed.length)} producto${removed.length===1?' eliminado':'s eliminados'}`);
+ if(changed.length)other.push(`${fmt(changed.length)} producto${changed.length===1?' con cambio documental':'s con cambios documentales'}`);
+ $('update-message').innerHTML=`<p>Corte del <strong>${h(date(update.updatedAt||data.meta.censusDate))}</strong>. Este resumen compara la base publicada con el corte anterior.</p><div class="update-stats"><div class="update-stat"><span>Productos registrados</span><strong>${signed(delta('inventory'))}</strong></div><div class="update-stat"><span>Productos con fichas</span><strong>${signed(delta('productsWithUses'))}</strong></div><div class="update-stat"><span>Fichas</span><strong>${signed(delta('uses'))}</strong></div><div class="update-stat"><span>Filas producto–cultivo–plaga</span><strong>${signed(delta('rows'))}</strong></div></div>${list}${other.length?`<p>Además: ${h(other.join(' y '))}.</p>`:''}<p class="update-caution">Es un cambio documental entre cortes; no certifica vigencia jurídica ni sustituye la etiqueta autorizada.</p>`;
+ const setOpen=(open,restoreFocus=false)=>{panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open){close.focus();}else if(restoreFocus){trigger.focus();}};
+ trigger.addEventListener('click',()=>setOpen(panel.hidden,true));
+ close.addEventListener('click',()=>setOpen(false,true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false,true);});
+ document.addEventListener('click',e=>{if(!panel.hidden&&!widget.contains(e.target))setOpen(false);});
+ widget.hidden=false;
+}
 function selectOptions(select,options,current,placeholder){
  const items=[...options];
  if(current&&!items.some(o=>o.value===current)){
@@ -225,6 +246,6 @@ $('product-list').addEventListener('click',e=>{const b=e.target.closest('[data-p
 $('export-csv').addEventListener('click',()=>{clearTimeout(timer);render();exportCsv();});
 $('product-dialog').addEventListener('close',()=>{selectedProduct=null;if(opener?.isConnected)opener.focus({preventScroll:true});});
 for(const id of ['product-dialog','method-dialog'])$(id).addEventListener('click',e=>{if(e.target!==$(id))return;const r=$(id).getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$(id).close();});
-$('cutoff-date').textContent=[...new Set((data.meta.censusDates||[data.meta.censusDate]).map(date))].join(' / ');restore();initMethod();render();
+$('cutoff-date').textContent=[...new Set((data.meta.censusDates||[data.meta.censusDate]).map(date))].join(' / ');restore();initMethod();initUpdatePanel();render();
 window.FitoConsulta=Object.freeze({getState:()=>({...state}),totals:Object.freeze({...data.meta.totals})});
 })();
