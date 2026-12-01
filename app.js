@@ -9,6 +9,7 @@ const fmt = n => new Intl.NumberFormat('es-CR').format(n);
 const date = value => value ? new Intl.DateTimeFormat('es-CR',{day:'2-digit',month:'short',year:'numeric',timeZone:'America/Costa_Rica'}).format(new Date(value)) : 'No informada';
 if (!C || !window.SFE_DATA) { const el=document.createElement('p');el.className='fatal-error';el.textContent='No se pudo cargar la base local. Conserva todos los archivos de la app juntos y vuelve a abrir index.html.';document.body.append(el);return; }
 const data=window.SFE_DATA, store=C.createStore(data);
+const LATEST_UPDATE=/* FITO_LATEST_UPDATE_START */{"addedProducts":["020","5495","5497","EX 591"],"removedProducts":[],"changedProducts":["3782","3808","3809","4144","4476","5058","5113"],"removedUseRows":8,"addedUseRows":15,"oldTotals":{"inventory":2541,"productsWithUses":1827,"uses":10216,"rows":53422,"crops":233},"newTotals":{"inventory":2545,"productsWithUses":1830,"uses":10223,"rows":53431,"crops":233},"updatedAt":"2026-11-30T12:00:53+00:00"}/* FITO_LATEST_UPDATE_END */;
 const state={view:'uses',moleculeText:'',commercial:'',crop:'',pestKey:'',type:'',status:'',category:'',application:'',browse:false,page:1};
 const allPests=new Map();
 for (const u of store.uses) for(const p of u.pests) if (!C.missing(p.name)||!C.missing(p.scientific)) allPests.set(C.pestKey(p),p);
@@ -18,7 +19,7 @@ const valueHtml=value=>C.missing(value)?'<span class="missing">Sin dato publicad
 const pestLabel=p=>`${C.missing(p.name)?'Nombre común no informado':p.name} · ${C.missing(p.scientific)?'Nombre científico no informado':p.scientific}`;
 function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,5000);}
 function initUpdatePanel(){
- const update=data.meta.latestUpdate;
+ const update=LATEST_UPDATE||data.meta.latestUpdate;
  if(!update||!update.oldTotals||!update.newTotals)return;
  const widget=$('update-widget'),panel=$('update-panel'),trigger=$('update-open'),close=$('update-close');
  const delta=key=>(update.newTotals[key]||0)-(update.oldTotals[key]||0);
