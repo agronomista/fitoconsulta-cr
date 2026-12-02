@@ -2,7 +2,7 @@
 
 # FitoConsulta CR 🇨🇷
 
-Consulta documental independiente de registros de fungicidas, herbicidas e insecticidas del Servicio Fitosanitario del Estado (SFE) de Costa Rica.
+Consulta documental independiente de registros de fungicidas, herbicidas, insecticidas, nematicidas y bactericidas del Servicio Fitosanitario del Estado (SFE) de Costa Rica.
 
 **Aplicación:** https://agronomista.github.io/fitoconsulta-cr/
 
@@ -15,7 +15,7 @@ No es una plataforma oficial del SFE. No constituye recomendación de aplicació
 - Autocompletado con hasta **6 coincidencias** y opción para mostrar las demás en un panel de altura limitada.
 - Filtros adicionales de cultivo, plaga/maleza, grupo de productos, tipo y estado.
 - Fichas con las dosis, unidades, condiciones e intervalos publicados para cada producto y cultivo, sin extrapolarlos entre registros.
-- Referencias **FRAC**, **HRAC** e **IRAC** por ingrediente, con etiquetas de colores orientativos, estados pendientes y fuentes.
+- Referencias **FRAC**, **HRAC**, **IRAC** e **IRAC-N** por ingrediente, con etiquetas de colores orientativos, estados pendientes y fuentes.
 - Exportación CSV e impresión de fichas.
 - Roboto con peso 300, alternativas Helvetica/Arial y tipografía incluida sin depender de un CDN.
 
@@ -23,13 +23,15 @@ No es una plataforma oficial del SFE. No constituye recomendación de aplicació
 
 | Grupo consultado | Registros activos | Con fichas de cultivo | Fichas | Filas producto–cultivo–plaga/maleza |
 |---|---:|---:|---:|---:|
-| Fungicidas | 759 | 565 | 3.621 | 6.315 |
-| Herbicidas | 1.009 | 720 | 3.480 | 40.004 |
-| Insecticidas | 774 | 543 | 3.109 | 6.868 |
+| Fungicidas | 761 | — | — | — |
+| Herbicidas | 1.009 | — | — | — |
+| Insecticidas | 776 | — | — | — |
+| Nematicidas | 81 | — | — | — |
+| Bactericidas | 31 | — | — | — |
 
-Total conciliado: **2.541 registros activos**, **1.827 con fichas**, **10.207 fichas**, **53.184 filas** y **233 pares de cultivo común/científico**. El registro compartido Bayfidan Duo 4931 y sus usos se cuentan una sola vez en el total.
+Total conciliado entre categorías: **2.562 productos únicos registrados**, **1.844 con fichas**, **10.294 fichas**, **53.541 filas producto–cultivo–plaga**, **236 cultivos** y **360 denominaciones de ingredientes activos**. Los productos que pertenecen a más de una categoría se cuentan una sola vez en el total de productos únicos.
 
-Fechas de censo según el reloj local de extracción: 17 y 18 de noviembre de 2026. No son una comprobación de vigencia jurídica actual. Las fechas originales se conservan en cada ficha.
+Las fechas de censo, consulta y publicación se generan a partir de la evidencia del lote y se muestran en la aplicación y en `data_manifest.json`. No constituyen una comprobación de vigencia jurídica actual. Las fechas originales se conservan en cada ficha.
 
 Consulta [COBERTURA_ACTUAL.md](COBERTURA_ACTUAL.md) y [data_manifest.json](data_manifest.json) para conocer alcance, limitaciones, fechas y hashes.
 
@@ -61,4 +63,4 @@ Sitio estático con GitHub Pages desde la rama `main`, carpeta raíz. El archivo
 
 Solo se incluyen archivos de publicación. Las evidencias HTML, CSV de trabajo, respuestas de consulta, scripts, pruebas, logs y dependencias del proyecto completo no se publican aquí. Las referencias a carpetas de trabajo en la documentación de cobertura o fuentes se refieren al proyecto local, no a carpetas incluidas en este repositorio.
 
-La versión de origen pasó 42 pruebas unitarias y 42 de navegador (84 en total), incluido el panel accesible de novedades; además cubre regresión de datos, móvil, teclado, carga de fuentes y apertura local sin conexión, adaptación automática, conservación de búsquedas y cultivo, impresión y almacenamiento bloqueado. Las pruebas automáticas no sustituyen una auditoría manual completa.
+La versión de origen 2.0.4 pasó **230 pruebas automatizadas** (Python, Node, Chromium y monitor científico), además de las validaciones específicas del canal público. La cobertura incluye regresión de datos, las cinco categorías, clasificaciones científicas, móvil, teclado, carga de fuentes, apertura local, adaptación automática, búsquedas, filtros, exportación e integridad del panel «Última actualización». Las pruebas automáticas no sustituyen una auditoría manual completa.
