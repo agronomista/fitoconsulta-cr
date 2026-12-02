@@ -26,7 +26,7 @@
   }
   function chemicalSummary(product) {
     const refs = product.chemicalReferences || [];
-    if (product.categories && !product.categories.includes('fungicida')) return {codes:[],coverage:product.categories.includes('herbicida')?'No aplica FRAC; consultar HRAC':'No aplica FRAC; consultar IRAC',refs:[]};
+    if (product.categories && !product.categories.some(c=>c==='fungicida'||c==='bactericida')) return {codes:[],coverage:product.categories.includes('herbicida')?'No aplica FRAC; consultar HRAC':product.categories.includes('insecticida')?'No aplica FRAC; consultar IRAC':'No aplica FRAC a este grupo de productos',refs:[]};
     const assigned = refs.filter(r => r.fracCode && r.fracStatus.startsWith('Verificado'));
     const codes = [...new Set(assigned.map(r => r.fracCode))];
     const complete = refs.length > 0 && refs.every(r => r.fracCode && r.fracStatus.startsWith('Verificado') && r.kind !== 'mixture');
@@ -52,20 +52,33 @@
     const outside=refs.length>0 && refs.length===product.molecules.length && refs.every(r=>r.status==='Fuera de alcance IRAC');
     return {codes,coverage:outside?'Fuera del alcance IRAC: depredadores o parasitoides':complete?'Completa para los ingredientes identificados':codes.length?'Parcial: revisar componentes pendientes':'Sin asignación IRAC verificada',refs};
   }
+  function nematicideIracSummary(product) {
+    const refs=product.nematicideIracReferences || [];
+    if (!product.categories?.includes('nematicida')) return {codes:[],coverage:'No aplica a este grupo de productos',refs:[]};
+    // N-UN y sus variantes solo se muestran cuando IRAC los asigna explícitamente.
+    const assigned=refs.filter(r=>r.code && r.status.startsWith('Verificado'));
+    const codes=[...new Set(assigned.map(r=>r.code))];
+    const complete=refs.length>0 && refs.length===product.molecules.length && assigned.length===refs.length;
+    return {codes,coverage:complete?'Completa para los ingredientes identificados':codes.length?'Parcial: revisar componentes pendientes':'Sin asignación IRAC de nematicidas verificada',refs};
+  }
   function createStore(data) {
     const crops = new Map(data.crops.map(c => [c.id, c]));
     const molecules = new Map(data.molecules.map(m => [m.id, m]));
     const products = new Map(data.products.map(p => [p.id, { ...p, useIds: [], _search: norm([p.id, p.name, p.ingredients, p.registrant, p.classes].join(' ')) }]));
     for (const p of products.values()) {
-      const nonFungicide = p.categories && !p.categories.includes('fungicida');
-      p.chemicalReferences = nonFungicide ? [] : chemicalReferences(p, data.chemistry?.ingredients);
-      p.fracVersion = nonFungicide ? '' : data.chemistry?.meta?.fracVersion || '';
+      const fracApplicable = p.categories?.some(c=>c==='fungicida'||c==='bactericida');
+      p.chemicalReferences = fracApplicable ? chemicalReferences(p, data.chemistry?.ingredients) : [];
+      p.fracVersion = fracApplicable ? data.chemistry?.meta?.fracVersion || '' : '';
       p.hracReferences=p.categories?.includes('herbicida') ? chemicalReferences(p,data.hrac?.ingredients) : [];
       p.hracVersion=p.categories?.includes('herbicida') ? data.hrac?.meta?.version || '' : '';
       if(p.categories?.includes('herbicida'))p.hracStatus=hracSummary(p).coverage;
       p.iracReferences=p.categories?.includes('insecticida') ? chemicalReferences(p,data.irac?.ingredients) : [];
       p.iracVersion=p.categories?.includes('insecticida') ? data.irac?.meta?.version || '' : '';
       if(p.categories?.includes('insecticida'))p.iracStatus=iracSummary(p).coverage;
+      p.nematicideIracReferences=p.categories?.includes('nematicida') ? chemicalReferences(p,data.nematicideIrac?.ingredients) : [];
+      p.nematicideIracVersion=p.categories?.includes('nematicida') ? data.nematicideIrac?.meta?.version || '' : '';
+      p.nematicideIracSource=p.categories?.includes('nematicida') ? data.nematicideIrac?.meta?.sourceUrl || '' : '';
+      if(p.categories?.includes('nematicida'))p.nematicideIracStatus=nematicideIracSummary(p).coverage;
     }
     const uses = data.uses.map(raw => {
       const product = products.get(raw.productId), crop = crops.get(raw.cropId);
@@ -80,7 +93,8 @@
   function productMatches(p, f) {
     return (!f.category || (p.categories || ['fungicida']).includes(f.category)) && (!f.commercial || norm(p.name).includes(norm(f.commercial))) &&
       (!f.moleculeText || norm(p.ingredients).includes(norm(f.moleculeText))) &&
-      (!f.molecule || p.molecules.includes(f.molecule)) && (!f.type || p.typeId === f.type) &&
+      (!f.molecule || p.molecules.includes(f.molecule)) && (!f.frac || chemicalSummary(p).codes.includes(f.frac)) &&
+      (!f.iracN || nematicideIracSummary(p).codes.includes(f.iracN)) && (!f.type || p.typeId === f.type) &&
       (!f.status || (f.status === 'restricted' ? p.restricted : !p.restricted));
   }
   function useMatches(u, f) {
@@ -136,7 +150,7 @@
     }
     return [...sets].map(([id, ids]) => { const c = store.crops.get(id); return { id, label: c.name, sublabel: c.scientific, count: ids.size }; }).sort((a, b) => compare(a.label, b.label) || compare(a.sublabel, b.sublabel));
   }
-  const CSV_FIELDS = ['numero_registro','marca_comercial','ingredientes_activos','tipo_plaguicida','estado','registrante','clases','cultivo','cultivo_nombre_cientifico','dosis','volumen_terrestre','volumen_aereo','intervalo_aplicacion','periodo_carencia','reingreso','plaga_nombre_comun','plaga_nombre_cientifico','alcance_dosis','observaciones','recomendaciones','fecha_consulta_detalle','fecha_censo','fuente','frac_codigos_verificados','frac_cobertura','frac_version','frac_identidad_componentes_json','grupo_uso','hrac_estado','hrac_codigos_verificados','hrac_cobertura','hrac_version','hrac_componentes_json','irac_codigos_verificados','irac_cobertura','irac_version','irac_componentes_json','censos_origen_json','composicion_sfe_json','plaga_estadio'];
+  const CSV_FIELDS = ['numero_registro','marca_comercial','ingredientes_activos','tipo_plaguicida','estado','registrante','clases','cultivo','cultivo_nombre_cientifico','dosis','volumen_terrestre','volumen_aereo','intervalo_aplicacion','periodo_carencia','reingreso','plaga_nombre_comun','plaga_nombre_cientifico','alcance_dosis','observaciones','recomendaciones','fecha_consulta_detalle','fecha_censo','fuente','frac_codigos_verificados','frac_cobertura','frac_version','frac_identidad_componentes_json','grupo_uso','hrac_estado','hrac_codigos_verificados','hrac_cobertura','hrac_version','hrac_componentes_json','irac_codigos_verificados','irac_cobertura','irac_version','irac_componentes_json','irac_nematicidas_codigos_verificados','irac_nematicidas_cobertura','irac_nematicidas_version','irac_nematicidas_componentes_json','censos_origen_json','composicion_sfe_json','plaga_estadio'];
   function exportRows(result, view = 'uses') {
     const cache=new Map();
     const common = p => { if(cache.has(p.id))return cache.get(p.id); const row=({ numero_registro: p.id, marca_comercial: p.name, ingredientes_activos: p.ingredients,
@@ -145,13 +159,15 @@
       fecha_censo: p.censusDate, fuente: p.source, grupo_uso:(p.categories || ['fungicida']).join(' + '), hrac_estado:hracSummary(p).coverage,
       irac_codigos_verificados:iracSummary(p).codes.join(' + '),irac_cobertura:iracSummary(p).coverage,irac_version:p.iracVersion,
       irac_componentes_json:JSON.stringify((p.iracReferences||[]).map(r=>({ingrediente_sfe:r.sfeName,activo_referencia:r.referenceActive,codigo_irac:r.iracCode,grupo_principal:r.mainGroup,subgrupo:r.subgroup,modo_accion:r.modeOfActionEs,modo_accion_original:r.modeOfAction,familia:r.chemicalFamily,estado:r.status,parcial:!!r.partial,nota:r.mappingNote,fuente:r.sourceUrl,pagina_pdf:r.sourcePage,pagina_anexo:r.appendixPage,nombre_anexo:r.appendixReferenceActive,tabla_online:r.onlineUrl,nodo:r.sourceNode}))),
+      irac_nematicidas_codigos_verificados:nematicideIracSummary(p).codes.join(' + '),irac_nematicidas_cobertura:nematicideIracSummary(p).coverage,irac_nematicidas_version:p.nematicideIracVersion,
+      irac_nematicidas_componentes_json:JSON.stringify((p.nematicideIracReferences||[]).map(r=>({ingrediente_sfe:r.sfeName,activo_referencia:r.referenceActive,codigo_irac_nematicida:r.code,grupo_principal:r.mainGroup,subgrupo:r.subgroup,modo_accion:r.modeOfActionEs,modo_accion_original:r.modeOfAction,clase:r.chemicalClass,estado:r.status,nota:r.mappingNote,fuente:p.categories?.includes('nematicida')?p.nematicideIracSource||'https://irac-online.org/mode-of-action/?classification=nematicides':''}))),
       censos_origen_json:JSON.stringify(p.sourceRecords||[]),composicion_sfe_json:JSON.stringify(p.composition||[]),
       hrac_codigos_verificados:hracSummary(p).codes.join(' + '),hrac_cobertura:hracSummary(p).coverage,hrac_version:p.hracVersion,
       hrac_componentes_json:JSON.stringify((p.hracReferences||[]).map(r=>({ingrediente_sfe:r.sfeName,activo_referencia:r.referenceActive,codigo_hrac:r.hracCode,letra_historica:r.legacyCode,modo_accion:r.modeOfActionEs,modo_accion_original:r.modeOfAction,familia_quimica:r.chemicalFamily,estado:r.status,nota:r.mappingNote,fuente:r.sourceUrl,hoja:r.sourceSheet,fila:r.sourceRow}))),
       frac_codigos_verificados: chemicalSummary(p).codes.join(' + '), frac_cobertura: chemicalSummary(p).coverage,
       frac_version: p.fracVersion, frac_identidad_componentes_json: JSON.stringify((p.chemicalReferences || []).map(r => ({
         ingrediente_sfe:r.sfeName, nombre_referencia:r.canonicalName, codigo_frac:r.fracCode, estado_frac:r.fracStatus,
-        grupo_frac:r.groupName, familia_quimica_biologica:r.chemicalGroup, modo_accion:r.targetSite, sitio_moa:r.moaCode,
+        grupo_frac:r.groupName, familia_quimica_biologica:r.chemicalGroup, modo_accion:r.targetSite, sitio_moa:r.moaCode, tipo_plaguicida:r.pesticideTypes, sistema_clasificacion:r.classificationSystem, organizacion_responsable:r.responsibleOrganization, anio_publicacion:r.publicationYear, fecha_verificacion:r.verificationDate,
         estado_identidad:r.identityStatus, nombre_iupac_referencia:r.iupacName, cas_contrastado:r.cas, pubchem_cid:r.pubchemCid,
         fuente_frac:r.fracSource, fuente_identidad:r.pubchemUrl, nota_frac:r.mappingNote, nota_identidad:r.identityNote
       }))) }); cache.set(p.id,row);return row; };
@@ -173,5 +189,5 @@
     };
     return '\uFEFF' + [cols.map(cell).join(','), ...rows.map(row => cols.map(col => cell(row[col])).join(','))].join('\r\n');
   }
-  return { norm, missing, hasAerialApproval, compare, pestKey, chemicalReferences, chemicalSummary, hracSummary, iracSummary, createStore, filter, sortItems, paginate, facets, exportRows, csv, CSV_FIELDS };
+  return { norm, missing, hasAerialApproval, compare, pestKey, chemicalReferences, chemicalSummary, hracSummary, iracSummary, nematicideIracSummary, createStore, filter, sortItems, paginate, facets, exportRows, csv, CSV_FIELDS };
 });
