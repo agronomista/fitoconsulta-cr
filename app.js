@@ -35,7 +35,9 @@ function initUpdatePanel(){
  const signed=n=>`${n>0?'+':''}${fmt(n)}`;
  const renderSfeChanges=event=>{
   const sfe=event.changes.sfe,added=(sfe.productsAdded||[]).map(id=>store.products.get(String(id))||{id,name:id});
-  const removed=sfe.productsRemoved||[],modified=Object.keys(sfe.productsModified||{});
+  const removed=sfe.productsRemoved||[],modified=Object.entries(sfe.productsModified||{})
+   .filter(([,fields])=>!(fields||[]).length||(fields||[]).some(field=>field!=='hracStatus'))
+   .map(([id])=>id);
   const sfeParts=[];
   if(added.length)sfeParts.push(`<p><strong>Productos incorporados</strong></p><ul>${added.map(p=>`<li>${h(p.name)} <span>(${h(p.id)})</span></li>`).join('')}</ul>`);
   if(modified.length)sfeParts.push(`<p>${fmt(modified.length)} producto${modified.length===1?' modificado':'s modificados'}.</p>`);
