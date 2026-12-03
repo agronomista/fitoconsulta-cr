@@ -1179,6 +1179,146 @@
           "id": "VALIDACION_SIMPLIFICACION_FILTROS_FITOCONSULTA.md"
         }
       ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "eventId": "chg-084b67c200a1a56fe4b4",
+      "previousRelease": "github-pages-2.1.2-20261203T034034Z",
+      "newRelease": "github-pages-2.1.3-20261203T192000Z",
+      "channel": "public",
+      "dates": {
+        "sources": {
+          "fungicida": "2026-12-02T01:02:04+00:00",
+          "herbicida": "2026-12-02T06:19:38+00:00",
+          "insecticida": "2026-12-02T10:17:46+00:00",
+          "nematicida": "2026-12-02T15:52:07+00:00",
+          "bactericida": "2026-12-02T16:14:49+00:00"
+        },
+        "generatedAt": "2026-12-03T19:20:35+00:00",
+        "publishedAt": "2026-12-03T19:20:35+00:00",
+        "lastCheckedAt": "2026-12-02T16:31:25.142477+00:00"
+      },
+      "changes": {
+        "sfe": {
+          "productsAdded": [],
+          "productsRemoved": [],
+          "productsModified": {},
+          "crops": {
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "different": false
+          },
+          "ingredients": {
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "different": false
+          },
+          "useRowsAdded": 0,
+          "useRowsRemoved": 0
+        },
+        "scientific": {
+          "hrac": {
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "different": false
+          },
+          "frac": {
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "different": false
+          },
+          "irac": {
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "different": false
+          },
+          "iracN": {
+            "added": [],
+            "removed": [],
+            "changed": [],
+            "different": false
+          }
+        },
+        "functional": [
+          {
+            "id": "clear-search-button",
+            "summary": "El botón «Limpiar búsqueda» ofrece un área táctil de 44 px, ancho mínimo de 160 px en escritorio y ancho completo en móvil.",
+            "evidence": "VALIDACION_MEJORA_BOTON_LIMPIAR_BUSQUEDA_FITOCONSULTA.md"
+          }
+        ],
+        "technical": [
+          {
+            "id": "stable-updater-2.1.3",
+            "summary": "Actualizador 2.1.3 estable, independiente e inmutable.",
+            "evidence": "VALIDACION_PUBLICACION_FITOCONSULTA_2.1.3.md"
+          },
+          {
+            "id": "offline-cache-2.1.3",
+            "summary": "Caché offline versionada para distribuir el cambio sin borrado manual.",
+            "evidence": "VALIDACION_PUBLICACION_FITOCONSULTA_2.1.3.md"
+          }
+        ]
+      },
+      "totals": {
+        "before": {
+          "inventory": 2562,
+          "productsWithUses": 1844,
+          "uses": 10294,
+          "rows": 53541,
+          "crops": 236
+        },
+        "after": {
+          "inventory": 2562,
+          "productsWithUses": 1844,
+          "uses": 10294,
+          "rows": 53541,
+          "crops": 236
+        }
+      },
+      "affected": {
+        "products": [],
+        "crops": [],
+        "ingredients": []
+      },
+      "fileHashes": {
+        "app.js": "6b2f4c39e784c77ce1e5735e19711e73eddfcb9cf8ed406cc46eb33d785b3f03",
+        "core.js": "b34277a34b27333d5446cbb1eb927170368d7e3e5701fb53bfb1bf612ad470fa",
+        "data.js": "7f5d1a5af063dd26fa56a94cdef7d16a4c6db85ee034093faae994e2e520872e",
+        "data_manifest.json": "7ec17849458956788ccfa3e9de3b512cd5894bfcd3079a6d6f1d8d1653579556",
+        "favicon.svg": "54d87514a4e17a314403a16f6c09086b8a5bb3b56dc66c5870ee86729794bcfe",
+        "fonts/OFL.txt": "7d96701533d059cfd4191a85ecfd159e262527abd737eae6d9fb533844c70410",
+        "fonts/README.md": "752150f2215cbfaf0e177e59a0aecd8cca089fb8d8f56cdfbb66399158481553",
+        "fonts/roboto.css": "2b990c59a718f4f1b7c42635584bc646c1608015b377e1002732bf465e9291dd",
+        "index.html": "2c70503ee06f24a3cd698e0c50b466bda673dd5c07970c967e9857c28bcc93d3",
+        "styles.css": "135a4097abebcd62ec9455a995192b3e3c5740e20e4bab223e8eba8a909990c2"
+      },
+      "validation": {
+        "status": "passed",
+        "baseline": "BASELINE_VERIFIED",
+        "pythonTests": 109,
+        "nodeTests": 64,
+        "browserTests": 65,
+        "offlineTests": 6,
+        "scientificMonitorTests": 13,
+        "cacheUpdateTests": 3,
+        "dataUnchanged": true,
+        "scientificCatalogsUnchanged": true
+      },
+      "reports": [
+        {
+          "kind": "private-button-validation",
+          "id": "VALIDACION_MEJORA_BOTON_LIMPIAR_BUSQUEDA_FITOCONSULTA.md"
+        },
+        {
+          "kind": "public-release-validation",
+          "id": "VALIDACION_PUBLICACION_FITOCONSULTA_2.1.3.md"
+        }
+      ]
     }
   ]
 }
