@@ -98,20 +98,22 @@
       (!f.status || (f.status === 'restricted' ? p.restricted : !p.restricted));
   }
   function useMatches(u, f) {
-    return (!f.crop || u.cropId === f.crop) && (!f.q || u._search.includes(norm(f.q))) &&
+    const pestText=f.pestText||f.pest;
+    return (!f.crop || u.cropId === f.crop) && (!f.cropText || norm(`${u.crop.name} ${u.crop.scientific}`).includes(norm(f.cropText))) && (!f.q || u._search.includes(norm(f.q))) &&
       (!f.application || f.application !== 'aerial' || hasAerialApproval(u.volumeAir)) &&
       (!f.pestKey || u.pests.some(p => pestKey(p) === f.pestKey)) &&
-      (!f.pest || u.pests.some(p => norm(`${p.name} ${p.scientific}`).includes(norm(f.pest))));
+      (!pestText || u.pests.some(p => norm(`${p.name} ${p.scientific}`).includes(norm(pestText))));
   }
   function filter(store, f = {}) {
+    const pestText=f.pestText||f.pest;
     const matchedUses = store.uses.filter(u => productMatches(u.product, f) && useMatches(u, f)).map(u => ({ ...u,
-      matchedPests: u.pests.filter(p => (!f.pestKey || pestKey(p) === f.pestKey) && (!f.pest || norm(`${p.name} ${p.scientific}`).includes(norm(f.pest))))
+      matchedPests: u.pests.filter(p => (!f.pestKey || pestKey(p) === f.pestKey) && (!pestText || norm(`${p.name} ${p.scientific}`).includes(norm(pestText))))
     }));
     let items;
     if (f.view === 'inventory') {
       const matchIds = new Set(matchedUses.map(u => u.productId));
       items = [...store.products.values()].filter(p => productMatches(p, f) && (
-        f.crop || f.pest || f.pestKey ? matchIds.has(p.id) : !f.q || p._search.includes(norm(f.q)) || matchIds.has(p.id)
+        f.crop || f.cropText || pestText || f.pestKey ? matchIds.has(p.id) : !f.q || p._search.includes(norm(f.q)) || matchIds.has(p.id)
       ));
     } else items = matchedUses;
     const productIds = new Set(f.view === 'inventory' ? items.map(p => p.id) : matchedUses.map(u => u.productId));

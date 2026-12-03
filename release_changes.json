@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "eventId": "chg-a703640706d605401e85",
-  "previousRelease": "github-pages-2.0.4-20261202T185004Z",
-  "newRelease": "github-pages-2.1.0-20261203T000710Z",
+  "eventId": "chg-4ef0735784c1f3462270",
+  "previousRelease": "github-pages-2.1.0-20261203T000710Z",
+  "newRelease": "github-pages-2.1.2-20261203T034034Z",
   "channel": "public",
   "dates": {
     "sources": {
@@ -12,8 +12,8 @@
       "nematicida": "2026-12-02T15:52:07+00:00",
       "bactericida": "2026-12-02T16:14:49+00:00"
     },
-    "generatedAt": "2026-12-02T16:29:22+00:00",
-    "publishedAt": "2026-12-03T00:07:10+00:00",
+    "generatedAt": "2026-12-03T03:40:34+00:00",
+    "publishedAt": "2026-12-03T03:40:34+00:00",
     "lastCheckedAt": "2026-12-02T16:31:25.142477+00:00"
   },
   "changes": {
@@ -64,16 +64,21 @@
     },
     "functional": [
       {
-        "id": "offline-capability",
-        "summary": "FitoConsulta conserva búsquedas, filtros, fichas y CSV con una copia local íntegra cuando el origen no está disponible.",
-        "evidence": "VALIDACION_INTEGRACION_OFFLINE_FITOCONSULTA.md"
+        "id": "autocomplete-crop-pest",
+        "summary": "Autocompletado local para cultivos y plagas, enfermedades o malezas.",
+        "evidence": "VALIDACION_AUTOCOMPLETADO_FILTROS_FITOCONSULTA.md"
+      },
+      {
+        "id": "simplified-scientific-filters",
+        "summary": "Se retiraron únicamente los controles visibles FRAC e IRAC-N; la información científica permanece en fichas y CSV.",
+        "evidence": "VALIDACION_SIMPLIFICACION_FILTROS_FITOCONSULTA.md"
       }
     ],
     "technical": [
       {
-        "id": "stable-updater-2.1.0",
-        "summary": "Recursos offline transaccionales generados por el actualizador estable 2.1.0, sin publicación automática.",
-        "evidence": "VALIDACION_COMPATIBILIDAD_OFFLINE_ACTUALIZACION_SEMANAL.md"
+        "id": "stable-updater-2.1.2",
+        "summary": "Actualizador estable 2.1.2 y renovación automática de una pestaña con Service Worker anterior.",
+        "evidence": "VALIDACION_PUBLICACION_FITOCONSULTA_2.1.2.md"
       }
     ]
   },
@@ -99,39 +104,41 @@
     "ingredients": []
   },
   "fileHashes": {
-    "app.js": "0f039d6eec375de6b4c1557b29e21561d496c6fa081f109fc28504b2241467b2",
-    "core.js": "1a36a841922308aa1646bc328cbfd36059f087f7b0de39b6a6db2a4433d89530",
+    "app.js": "6b2f4c39e784c77ce1e5735e19711e73eddfcb9cf8ed406cc46eb33d785b3f03",
+    "core.js": "b34277a34b27333d5446cbb1eb927170368d7e3e5701fb53bfb1bf612ad470fa",
     "data.js": "7f5d1a5af063dd26fa56a94cdef7d16a4c6db85ee034093faae994e2e520872e",
     "data_manifest.json": "7ec17849458956788ccfa3e9de3b512cd5894bfcd3079a6d6f1d8d1653579556",
     "favicon.svg": "54d87514a4e17a314403a16f6c09086b8a5bb3b56dc66c5870ee86729794bcfe",
     "fonts/OFL.txt": "7d96701533d059cfd4191a85ecfd159e262527abd737eae6d9fb533844c70410",
     "fonts/README.md": "752150f2215cbfaf0e177e59a0aecd8cca089fb8d8f56cdfbb66399158481553",
     "fonts/roboto.css": "2b990c59a718f4f1b7c42635584bc646c1608015b377e1002732bf465e9291dd",
-    "index.html": "5e4d79be8092e9d18697983ff0d0900c25b9389ef468cf0ca17e1d5f054adcbd",
-    "styles.css": "3f3666cfb7274b46330b1daffa3f0597358f256e9e5dc81edcb34183439496d9"
+    "index.html": "0a03fcde554d9d47e7a1e99daa6f76f1a16ee1b92cd41a5e93700722be4dc06d",
+    "manifest.webmanifest": "bfb8119e7f0419bae5bcd98109093c40168e8d26f38114100a6ab4702ceb0c73",
+    "offline.html": "812361cbb05fed07ca879e96702d384fe1f002b91c4d4a3f8b39b20afd4bbbf0",
+    "offline.js": "701d343f9b16309a42fd20d0c07eea3a060a0d6cf0d9eb3789e808eebebadfa4",
+    "styles.css": "3f3666cfb7274b46330b1daffa3f0597358f256e9e5dc81edcb34183439496d9",
+    "sw.js": "7ab4a24a53ea53f14eec7d381063d885bf9920fa045a6a8f3ff87db3e163c395"
   },
   "validation": {
     "status": "passed",
     "baseline": "BASELINE_VERIFIED",
     "pythonTests": 109,
-    "nodeTests": 53,
-    "browserTests": 55,
+    "nodeTests": 64,
+    "browserTests": 61,
+    "offlineTests": 6,
     "scientificMonitorTests": 13,
-    "adaptedOfflineTests": 17,
     "weeklyCompatibilityTests": 8,
-    "additionalFirefoxTests": 3,
-    "requiredTests": 255,
     "dataUnchanged": true,
     "scientificCatalogsUnchanged": true
   },
   "reports": [
     {
-      "kind": "private-offline-validation",
-      "id": "VALIDACION_INTEGRACION_OFFLINE_FITOCONSULTA.md"
+      "kind": "private-autocomplete-validation",
+      "id": "VALIDACION_AUTOCOMPLETADO_FILTROS_FITOCONSULTA.md"
     },
     {
-      "kind": "weekly-offline-compatibility",
-      "id": "VALIDACION_COMPATIBILIDAD_OFFLINE_ACTUALIZACION_SEMANAL.md"
+      "kind": "private-filter-simplification",
+      "id": "VALIDACION_SIMPLIFICACION_FILTROS_FITOCONSULTA.md"
     }
   ]
 }

@@ -11,7 +11,7 @@ const dateTime = value => value ? new Intl.DateTimeFormat('es-CR',{day:'2-digit'
 if (!C || !window.SFE_DATA) { const el=document.createElement('p');el.className='fatal-error';el.textContent='No se pudo cargar la base local. Conserva todos los archivos de la app juntos y vuelve a abrir index.html.';document.body.append(el);return; }
 const data=window.SFE_DATA, store=C.createStore(data);
 const LATEST_UPDATE=/* FITO_LATEST_UPDATE_START */{"addedProducts":["3817","5143","EX 341","EX 342","M0006","M3756101"],"removedProducts":[],"changedProducts":["2415","3175","3180","3387","3700","4019","4142","4481","4528","4530","4844","4863","4866","4876","4910","506","8702128","870214","8702169","8702333","8702407","870282","B0006","B4141","EX 195"],"removedUseRows":0,"addedUseRows":15,"oldTotals":{"inventory":2556,"productsWithUses":1839,"uses":10279,"rows":53522,"crops":236},"newTotals":{"inventory":2562,"productsWithUses":1844,"uses":10294,"rows":53541,"crops":236},"updatedAt":"2026-12-01T13:57:51+00:00"}/* FITO_LATEST_UPDATE_END */;
-const state={view:'uses',moleculeText:'',commercial:'',crop:'',pestKey:'',type:'',status:'',category:'',frac:'',iracN:'',application:'',browse:false,page:1};
+const state={view:'uses',moleculeText:'',commercial:'',crop:'',cropText:'',pestKey:'',pestText:'',type:'',status:'',category:'',application:'',browse:false,page:1};
 const allPests=new Map();
 for (const u of store.uses) for(const p of u.pests) if (!C.missing(p.name)||!C.missing(p.scientific)) allPests.set(C.pestKey(p),p);
 let result, selectedProduct, selectedUseId, detailPestKey='', opener, timer, toastTimer;
@@ -35,9 +35,7 @@ function initUpdatePanel(){
  const signed=n=>`${n>0?'+':''}${fmt(n)}`;
  const renderSfeChanges=event=>{
   const sfe=event.changes.sfe,added=(sfe.productsAdded||[]).map(id=>store.products.get(String(id))||{id,name:id});
-  const removed=sfe.productsRemoved||[],modified=Object.entries(sfe.productsModified||{})
-   .filter(([,fields])=>!(fields||[]).length||(fields||[]).some(field=>field!=='hracStatus'))
-   .map(([id])=>id);
+  const removed=sfe.productsRemoved||[],modified=Object.keys(sfe.productsModified||{});
   const sfeParts=[];
   if(added.length)sfeParts.push(`<p><strong>Productos incorporados</strong></p><ul>${added.map(p=>`<li>${h(p.name)} <span>(${h(p.id)})</span></li>`).join('')}</ul>`);
   if(modified.length)sfeParts.push(`<p>${fmt(modified.length)} producto${modified.length===1?' modificado':'s modificados'}.</p>`);
@@ -54,16 +52,10 @@ function initUpdatePanel(){
  document.addEventListener('click',e=>{if(!panel.hidden&&!widget.contains(e.target))setOpen(false);});
  widget.hidden=false;
 }
-function selectOptions(select,options,current,placeholder){
- const items=[...options];
- if(current&&!items.some(o=>o.value===current)){
-  const label=select.id==='crop-filter'?(()=>{const c=store.crops.get(current);return c?`${c.name} · ${c.scientific}`:current;})():allPests.has(current)?pestLabel(allPests.get(current)):current;
-  items.push({value:current,label:`${label} (sin coincidencias)`});
- }
- select.innerHTML=`<option value="">${h(placeholder)}</option>`+items.map(o=>`<option value="${h(o.value)}">${h(o.label)}</option>`).join('');select.value=current;
-}
 const autocompletes=new Map(),SUGGESTION_LIMIT=6;
-const uniqueSuggestionNames=names=>[...new Map([...names].map(name=>[C.norm(name),name])).values()];
+const suggestionLabel=item=>typeof item==='string'?item:item.label;
+const suggestionValue=item=>typeof item==='string'?item:item.value;
+const uniqueSuggestions=items=>[...new Map([...items].map(item=>[C.norm(suggestionLabel(item)),item])).values()];
 function closeSuggestions(a){a.open=false;a.active=-1;a.expanded=false;a.popup.hidden=true;a.input.setAttribute('aria-expanded','false');a.input.removeAttribute('aria-activedescendant');a.field.classList.remove('is-open');}
 function closeAllSuggestions(){for(const a of autocompletes.values())closeSuggestions(a);}
 function highlightSuggestion(name,query){
@@ -84,22 +76,22 @@ function updateSuggestions(a){
  const query=a.input.value.trim(),q=C.norm(query);
  if(!a.open||!q){closeSuggestions(a);return;}
  const previous=a.items?.[a.active];
- const matches=a.candidates.filter(name=>C.norm(name).includes(q)).sort((x,y)=>Number(C.norm(y).startsWith(q))-Number(C.norm(x).startsWith(q))||C.compare(x,y));
+ const matches=a.candidates.filter(item=>C.norm(suggestionLabel(item)).includes(q)).sort((x,y)=>Number(C.norm(suggestionLabel(y)).startsWith(q))-Number(C.norm(suggestionLabel(x)).startsWith(q))||C.compare(suggestionLabel(x),suggestionLabel(y)));
  a.items=a.expanded?matches:matches.slice(0,SUGGESTION_LIMIT);
  a.active=previous?a.items.indexOf(previous):-1;
  a.popup.hidden=false;a.field.classList.add('is-open');a.input.setAttribute('aria-expanded','true');
  a.popup.querySelector('.suggestions-count').textContent=matches.length?`${fmt(a.items.length)} de ${fmt(matches.length)} ${matches.length===1?'coincidencia':'coincidencias'}`:'Sin coincidencias. Prueba otro nombre.';
- a.list.innerHTML=a.items.map((name,i)=>`<div class="suggestion-option" role="option" aria-selected="false" id="${a.list.id}-${i}" data-suggestion="${i}" title="${h(name)}"><span>${highlightSuggestion(name,query)}</span>${svg('arrow')}</div>`).join('');
+ a.list.innerHTML=a.items.map((item,i)=>{const label=suggestionLabel(item);return `<div class="suggestion-option" role="option" aria-selected="false" id="${a.list.id}-${i}" data-suggestion="${i}" title="${h(label)}"><span>${highlightSuggestion(label,query)}</span>${svg('arrow')}</div>`;}).join('');
  a.more.hidden=matches.length<=SUGGESTION_LIMIT;
  a.more.textContent=a.expanded?'Mostrar solo 6 coincidencias':`Mostrar el resto de los resultados (${fmt(matches.length-SUGGESTION_LIMIT)})`;
  updateActiveSuggestion(a);
 }
 function initAutocomplete(){
- for(const [prefix,key] of [['molecule','moleculeText'],['commercial','commercial']]){
+ for(const [prefix,queryKey,exactKey] of [['molecule','moleculeText',''],['commercial','commercial',''],['crop','cropText','crop'],['pest','pestText','pestKey']]){
   const input=$(prefix+'-input'),popup=$(prefix+'-suggestions'),list=$(prefix+'-options');
-  const a={input,popup,list,field:input.closest('.autocomplete'),more:popup.querySelector('.suggestions-more'),key,candidates:[],items:[],open:false,expanded:false,active:-1};autocompletes.set(prefix,a);
+  const a={input,popup,list,field:input.closest('.autocomplete'),more:popup.querySelector('.suggestions-more'),queryKey,exactKey,candidates:[],items:[],open:false,expanded:false,active:-1};autocompletes.set(prefix,a);
   input.addEventListener('focus',()=>{for(const other of autocompletes.values())if(other!==a)closeSuggestions(other);a.open=!!input.value.trim();updateSuggestions(a);});
-  input.addEventListener('input',()=>{clearTimeout(timer);state[key]=input.value.trim();a.expanded=false;a.active=-1;a.open=!!state[key];a.list.scrollTop=0;updateSuggestions(a);timer=setTimeout(()=>{state.page=1;render();},130);});
+  input.addEventListener('input',()=>{clearTimeout(timer);state[queryKey]=input.value.trim();if(exactKey)state[exactKey]='';a.expanded=false;a.active=-1;a.open=!!state[queryKey];a.list.scrollTop=0;updateSuggestions(a);timer=setTimeout(()=>{state.page=1;render();},130);});
   input.addEventListener('keydown',e=>{
    if(e.isComposing)return;
    if(e.key==='Escape'){e.preventDefault();closeAllSuggestions();}
@@ -116,24 +108,24 @@ function initAutocomplete(){
  document.addEventListener('pointerdown',e=>{for(const a of autocompletes.values())if(!a.field.contains(e.target))closeSuggestions(a);});
 }
 function chooseSuggestion(a,value){
- if(!value)return;clearTimeout(timer);a.input.value=value;state[a.key]=value;state.page=1;closeAllSuggestions();render();a.input.focus({preventScroll:true});closeAllSuggestions();
+ if(!value)return;clearTimeout(timer);const label=suggestionLabel(value);a.input.value=label;state[a.queryKey]=a.exactKey?'':label;if(a.exactKey)state[a.exactKey]=suggestionValue(value);state.page=1;closeAllSuggestions();render();a.input.focus({preventScroll:true});closeAllSuggestions();
 }
 function refreshOptions(){
  const moleculeProducts=C.filter(store,{...state,moleculeText:''}).productIds;
  const moleculeIds=new Set([...moleculeProducts].flatMap(id=>store.products.get(id).molecules));
- const moleculeAutocomplete=autocompletes.get('molecule');moleculeAutocomplete.candidates=uniqueSuggestionNames([...moleculeIds].map(id=>store.molecules.get(id).name));updateSuggestions(moleculeAutocomplete);
+ const moleculeAutocomplete=autocompletes.get('molecule');moleculeAutocomplete.candidates=uniqueSuggestions([...moleculeIds].map(id=>store.molecules.get(id).name));updateSuggestions(moleculeAutocomplete);
  const commercialProducts=C.filter(store,{...state,commercial:''}).productIds;
- const commercialAutocomplete=autocompletes.get('commercial');commercialAutocomplete.candidates=uniqueSuggestionNames([...commercialProducts].map(id=>store.products.get(id).name));updateSuggestions(commercialAutocomplete);
- const crops=C.facets(store,state,'crop').map(c=>({value:c.id,label:`${c.label} · ${c.sublabel}`}));
- selectOptions($('crop-filter'),crops,state.crop,'Todos los cultivos con usos publicados');
+ const commercialAutocomplete=autocompletes.get('commercial');commercialAutocomplete.candidates=uniqueSuggestions([...commercialProducts].map(id=>store.products.get(id).name));updateSuggestions(commercialAutocomplete);
+ const crops=C.facets(store,{...state,crop:'',cropText:''},'crop').map(c=>({value:c.id,label:`${c.label} · ${c.sublabel}`}));
+ const cropAutocomplete=autocompletes.get('crop');cropAutocomplete.candidates=uniqueSuggestions(crops);updateSuggestions(cropAutocomplete);
  const pests=new Map();
- for(const u of C.filter(store,{...state,pestKey:''}).matchedUses)for(const p of u.pests)if(!C.missing(p.name)||!C.missing(p.scientific))pests.set(C.pestKey(p),p);
+ for(const u of C.filter(store,{...state,pestKey:'',pestText:''}).matchedUses)for(const p of u.pests)if(!C.missing(p.name)||!C.missing(p.scientific))pests.set(C.pestKey(p),p);
  const pestOptions=[...pests].map(([value,p])=>({value,label:pestLabel(p)})).sort((a,b)=>C.compare(a.label,b.label));
- selectOptions($('pest-filter'),pestOptions,state.pestKey,'Todas las plagas o malezas publicadas');
+ const pestAutocomplete=autocompletes.get('pest');pestAutocomplete.candidates=uniqueSuggestions(pestOptions);updateSuggestions(pestAutocomplete);
 }
 function syncUrl(){
  const params=new URLSearchParams();
- for(const key of ['moleculeText','commercial','crop','pestKey','type','status','category','frac','iracN','application'])if(state[key])params.set(key,state[key]);
+ for(const key of ['moleculeText','commercial','crop','cropText','pestKey','pestText','type','status','category','application'])if(state[key])params.set(key,state[key]);
  if(state.view==='inventory')params.set('view','inventory');
  if(state.browse)params.set('browse','1');
  try{history.replaceState(null,'',`${location.pathname}${location.search}${params.size?'#'+params.toString():''}`);}catch{/* Apertura directa desde archivo. */}
@@ -164,12 +156,12 @@ function ingredientLabels(p){
 }
 function render(){
  result=C.filter(store,state);
- const started=!!(state.browse||state.moleculeText||state.commercial||state.crop||state.pestKey||state.type||state.status||state.category||state.frac||state.iracN||state.application||state.view==='inventory');
+ const started=!!(state.browse||state.moleculeText||state.commercial||state.crop||state.cropText||state.pestKey||state.pestText||state.type||state.status||state.category||state.application||state.view==='inventory');
  $('results-section').hidden=!started;$('start-hint').hidden=started;
  const products=C.sortItems([...result.productIds].map(id=>store.products.get(id)),'name','inventory');
  const page=C.paginate(products,state.page,12);state.page=page.page;
  $('results-title').textContent=`${fmt(products.length)} ${products.length===1?'producto':'productos'}`;
- const extra=[state.crop,state.pestKey,state.type,state.status,state.category,state.frac,state.iracN,state.application,state.view==='inventory'].filter(Boolean).length;
+ const extra=[state.crop||state.cropText,state.pestKey||state.pestText,state.type,state.status,state.category,state.application,state.view==='inventory'].filter(Boolean).length;
  $('extra-count').hidden=!extra;$('extra-count').textContent=extra;
  $('filter-description').textContent=extra?`${extra} ${extra===1?'filtro adicional activo':'filtros adicionales activos'}`:'';
  $('product-list').innerHTML=page.items.map(p=>`<article class="product-card"><div class="product-copy"><div class="product-title-line"><h3>${h(p.name)}</h3>${resistanceBadges(p)}</div><div class="ingredients">${ingredientLabels(p)}</div>${state.application==='aerial'?'<span class="badge">Aplicación aérea aprobada</span>':''}${p.restricted?'<span class="badge restricted">Uso restringido</span>':''}</div><button class="open-product" data-product="${h(p.id)}" aria-label="Ver ficha de ${h(p.name)}">Ver ficha ${svg('arrow')}</button></article>`).join('');
@@ -181,7 +173,7 @@ function render(){
  $('export-csv').textContent=state.view==='inventory'?'Descargar inventario filtrado (CSV)':'Descargar usos filtrados (CSV)';
  refreshOptions();syncUrl();
 }
-function reset(){closeAllSuggestions();clearTimeout(timer);Object.assign(state,{view:'uses',moleculeText:'',commercial:'',crop:'',pestKey:'',type:'',status:'',category:'',frac:'',iracN:'',application:'',browse:false,page:1});$('molecule-input').value='';$('commercial-input').value='';$('type-filter').value='';$('status-filter').value='';$('category-filter').value='';$('frac-filter').value='';$('irac-n-filter').value='';$('application-filter').value='';$('include-inventory').checked=false;setExtraOpen(false);document.querySelector('.more-options').open=false;render();}
+function reset(){closeAllSuggestions();clearTimeout(timer);Object.assign(state,{view:'uses',moleculeText:'',commercial:'',crop:'',cropText:'',pestKey:'',pestText:'',type:'',status:'',category:'',application:'',browse:false,page:1});for(const id of ['molecule-input','commercial-input','crop-input','pest-input'])$(id).value='';$('type-filter').value='';$('status-filter').value='';$('category-filter').value='';$('application-filter').value='';$('include-inventory').checked=false;setExtraOpen(false);document.querySelector('.more-options').open=false;render();}
 function card(label,value,cls=''){return `<div class="application-card ${cls}"><span>${h(label)}</span><p>${valueHtml(value)}</p></div>`;}
 function renderApplication(){
  const u=store.byId.get(selectedUseId);if(!u||u.productId!==selectedProduct.id)return;
@@ -235,13 +227,14 @@ function initMethod(){
  const m=data.meta;
  $('method-content').innerHTML=`<h3>Base documental del ${h(date(m.censusDate))}</h3><p>${h(m.scope)} La app conserva ${fmt(m.totals.inventory)} registros que figuraban activos y ${fmt(m.totals.productsWithUses)} con fichas de cultivo: ${fmt(m.totals.uses)} fichas y ${fmt(m.totals.rows)} filas producto–cultivo–plaga.</p><p><a href="${h(sourceUrl(m.source))}" target="_blank" rel="noopener noreferrer">Consulta oficial del SFE ↗</a></p><h3>Cómo usar esta pantalla</h3><p>Las únicas entradas principales son Molécula y Nombre comercial. Puedes escribir parte del nombre o elegir una sugerencia. Los filtros se combinan. Cultivo y Plaga son listas desplegables dentro de la sección cerrada «Cultivo y plaga».</p><p>Cada producto aparece una sola vez. «Ver ficha» muestra los cultivos, plagas y datos de aplicación de ese registro. Elegir una plaga no modifica la dosis del cultivo. Los datos de registro y composición quedan en otra sección desplegable.</p><h3>Cobertura y restricciones</h3><p>El catálogo de cultivo usa pares de nombre común + científico, incluidas categorías generales y «NO APLICA» cuando así figura. No se normalizan sinónimos químicos ni se deducen componentes no documentados.</p><p>Por defecto se muestran los ${fmt(m.totals.productsWithUses)} productos con usos. En Más opciones puedes elegir Fungicidas, Herbicidas, Insecticidas o Nematicidas, filtrar fichas con aplicación aérea aprobada e incluir el inventario: ${fmt(m.totals.inventory-m.totals.productsWithUses)} activos no tienen fichas de cultivo. El filtro aéreo exige un volumen aéreo numérico con una unidad reconocible y excluye N/A, «no aplica», «no procede», pendientes y valores no informados. No se les atribuyen dosis ni cultivos. Se excluyen los registros cancelados y suspendidos. Cada ficha conserva la fecha de su propio censo.</p><p>Hay ${fmt([...store.products.values()].filter(p=>p.restricted&&p.useIds.length).length)} registros de uso restringido con usos publicados y ${fmt([...store.products.values()].filter(p=>p.restricted).length)} en el inventario. Se identifican con una advertencia. Sin marca de uso restringido no equivale a ausencia de otras limitaciones; consulta las observaciones y la etiqueta.</p><h3>Interpretación de los datos</h3><ul><li>La dosis es del producto formulado y del cultivo, no del ingrediente puro.</li><li>Las plagas se publican en una lista separada; no se infiere una dosis diferencial para cada una.</li><li>«Sin dato publicado» significa vacío, ausente o guion en la fuente; no significa cero ni autorizado. N/A y expresiones semejantes se transcriben sin reinterpretación.</li><li>Hay ${fmt(store.uses.filter(u=>C.missing(u.dose)).length)} fichas sin dosis, ${fmt(store.uses.filter(u=>C.missing(u.volumeGround)).length)} sin volumen terrestre y ${fmt(store.uses.filter(u=>C.missing(u.interval)).length)} sin intervalo informado.</li><li>Se conservan nombres, concentraciones y unidades, incluso si parecen incorrectos.</li></ul><h3>Herbicidas y asociación con el cultivo</h3><p>Cuando la fuente herbicida está completa y validada se integra en esta misma base. Cada ficha conserva el producto, cultivo común/científico, malezas publicadas y dosis de ese registro. Los herbicidas sin ficha de cultivo quedan separados; no se inventan asociaciones. La clasificación HRAC se conserva por ingrediente, sin sustituirla por FRAC. La lista maestra HRAC 2026 aporta el código numérico, la letra histórica, el modo de acción, la familia y la fila de fuente; las correspondencias no confirmadas quedan pendientes. El código 0 es una clasificación explícita de modo de acción desconocido y 4/29 es una clasificación dual de una sustancia, no dos ingredientes.</p><h3>Insecticidas e IRAC</h3><p>Los insecticidas se consultaron sin filtro de cultivo o tipo, incluidas las clases combinadas que contienen insecticida. Cada registro conserva los cultivos, plagas y dosis publicados. IRAC se muestra por ingrediente con el código completo y su subgrupo, separado de FRAC y HRAC. Se usa el esquema oficial IRAC 11.5, febrero de 2026, con página de fuente y fila de la tabla en línea. UN y sus variantes son clasificaciones explícitas, no una sustitución de datos pendientes. Las cepas no verificadas y los compuestos no localizados quedan sin código; los depredadores y parasitoides se identifican fuera del alcance IRAC. Un registro compartido entre censos aparece una sola vez y conserva las categorías y fechas de sus consultas.</p><h3>Nematicidas e IRAC-N</h3><p>Los nematicidas se consultaron sin filtro de cultivo o tipo, incluidas las clases combinadas que contienen nematicida. Los registros compartidos con fungicidas o insecticidas aparecen una sola vez y conservan todas sus categorías y fechas de censo. La clasificación específica IRAC de nematicidas se muestra como IRAC-N, separada del IRAC general de insecticidas. Solo se asignan códigos con correspondencia explícita; los agentes no localizados permanecen sin código y no heredan N-UN, N-UNF o N-UNE por analogía.</p><h3>Grupo FRAC e identidad química · fungicidas</h3><p>Dentro de la ficha hay una sección cerrada con el código FRAC 2026, el grupo de acción, la familia química/biológica y las referencias IUPAC/CAS de PubChem. Se conservan por ingrediente y por componente de mezcla. Una identidad de referencia no demuestra la composición, pureza o forma química exacta del formulado.</p><p>Las equivalencias se revisaron contra la tabla oficial de FRAC actualizada en mayo de 2026. Un compuesto no localizado no recibe automáticamente el código NC. Las cepas no verificadas no heredan BM02 por pertenecer al mismo género. Cobre genérico, sales no especificadas, extractos y materiales complejos pueden tener FRAC confirmado sin un IUPAC o CAS único.</p><p>El CSV incluye códigos verificados, cobertura y un campo JSON con el detalle por ingrediente, estados y fuentes. Si una mezcla tiene componentes pendientes, su cobertura se marca parcial.</p><h3>Sin actualización automática</h3><p>La base es una fotografía documental, no una certificación de exhaustividad nacional ni una recomendación de aplicación. Se cotejaron los campos con sus HTML y se conciliaron los registros; esto no verifica su vigencia jurídica actual. Revisa siempre el registro y la etiqueta autorizada.</p><h3>Privacidad y exportación</h3><p>La búsqueda se procesa en tu navegador, sin cuentas, analítica o consultas externas. Los filtros se pueden compartir en el fragmento # de la dirección. El CSV descarga todos los resultados filtrados y protege frente a fórmulas de hoja de cálculo. Si incluyes el inventario, exporta una fila por registro; en otro caso, una fila por producto–cultivo–plaga.</p><details><summary>Integridad de los CSV de origen (SHA-256)</summary><pre>${h(Object.entries(m.sourceHashes).map(([name,hash])=>`${name}\n${hash}`).join('\n\n'))}</pre></details>`;
  $('method-content').innerHTML=$('method-content').innerHTML
+  .replace('Las únicas entradas principales son Molécula y Nombre comercial. Puedes escribir parte del nombre o elegir una sugerencia. Los filtros se combinan. Cultivo y Plaga son listas desplegables dentro de la sección cerrada «Cultivo y plaga».','Los cuatro campos —Molécula, Nombre comercial, Cultivo y Plaga, enfermedad o maleza— permiten escribir parte del nombre común o científico y elegir una sugerencia. Los filtros se combinan; Cultivo y Plaga, enfermedad o maleza se encuentran dentro de la sección cerrada correspondiente.')
   .replace('Fungicidas, Herbicidas, Insecticidas o Nematicidas','Fungicidas, Herbicidas, Insecticidas, Nematicidas o Bactericidas')
   .replace('<h3>Grupo FRAC e identidad química · fungicidas</h3>','<h3>Bactericidas</h3><p>Los bactericidas se consultaron sin filtro de cultivo o tipo, agrupando las siete clases del SFE que contienen bactericida. Los registros compartidos aparecen una sola vez y conservan todas sus categorías y fechas de censo. Los bactericidas usan el catálogo FRAC existente cuando el ingrediente tiene una correspondencia oficial explícita; los demás permanecen sin código y no reciben clasificaciones por analogía.</p><h3>Grupo FRAC e identidad química · fungicidas</h3>');
  $('method-open').addEventListener('click',()=>$('method-dialog').showModal());$('method-close').addEventListener('click',()=>$('method-dialog').close());
 }
 function restore(){
  const params=new URLSearchParams(location.hash.slice(1));
- for(const k of ['moleculeText','commercial'])if(params.get(k))state[k]=params.get(k).slice(0,300);
+ for(const k of ['moleculeText','commercial','cropText','pestText'])if(params.get(k))state[k]=params.get(k).slice(0,300);
  // Compatibilidad con enlaces de la interfaz anterior.
  if(!state.moleculeText&&store.molecules.has(params.get('molecule')))state.moleculeText=store.molecules.get(params.get('molecule')).name;
  if(store.crops.has(params.get('crop')))state.crop=params.get('crop');
@@ -249,22 +242,18 @@ function restore(){
  if(['1','2','3','4','8'].includes(params.get('type')))state.type=params.get('type');
  if(['regular','restricted'].includes(params.get('status')))state.status=params.get('status');
  if(['fungicida','herbicida','insecticida','nematicida','bactericida'].includes(params.get('category')))state.category=params.get('category');
- if([...data.products].some(p=>(p.categories||[]).some(c=>c==='fungicida'||c==='bactericida')&&C.chemicalSummary(store.products.get(p.id)).codes.includes(params.get('frac'))))state.frac=params.get('frac');
- if([...store.products.values()].some(p=>p.categories?.includes('nematicida')&&C.nematicideIracSummary(p).codes.includes(params.get('iracN'))))state.iracN=params.get('iracN');
  if(params.get('application')==='aerial')state.application='aerial';
  if(params.get('view')==='inventory')state.view='inventory';
  state.browse=params.get('browse')==='1';
- $('molecule-input').value=state.moleculeText;$('commercial-input').value=state.commercial;$('type-filter').value=state.type;$('status-filter').value=state.status;$('category-filter').value=state.category;$('frac-filter').value=state.frac;$('irac-n-filter').value=state.iracN;$('application-filter').value=state.application;$('include-inventory').checked=state.view==='inventory';
- if(state.crop||state.pestKey||state.type||state.status||state.category||state.frac||state.iracN||state.application||state.view==='inventory')setExtraOpen(true);
- if(state.type||state.status||state.category||state.frac||state.iracN||state.application||state.view==='inventory')document.querySelector('.more-options').open=true;
+ $('molecule-input').value=state.moleculeText;$('commercial-input').value=state.commercial;$('crop-input').value=state.crop?(()=>{const c=store.crops.get(state.crop);return c?`${c.name} · ${c.scientific}`:'';})():state.cropText;$('pest-input').value=state.pestKey&&allPests.has(state.pestKey)?pestLabel(allPests.get(state.pestKey)):state.pestText;$('type-filter').value=state.type;$('status-filter').value=state.status;$('category-filter').value=state.category;$('application-filter').value=state.application;$('include-inventory').checked=state.view==='inventory';
+ if(state.crop||state.cropText||state.pestKey||state.pestText||state.type||state.status||state.category||state.application||state.view==='inventory')setExtraOpen(true);
+ if(state.type||state.status||state.category||state.application||state.view==='inventory')document.querySelector('.more-options').open=true;
 }
 // El diseño se adapta solo mediante CSS, sin leer preferencias guardadas.
 // Retirar también el selector si llega una copia anterior del HTML en caché.
 document.querySelector('.layout-toolbar')?.remove();
 initAutocomplete();
-$('frac-filter').innerHTML='<option value="">Todos los códigos FRAC verificados</option>'+[...new Set([...store.products.values()].flatMap(p=>C.chemicalSummary(p).codes))].sort(C.compare).map(code=>`<option value="${h(code)}">FRAC ${h(code)}</option>`).join('');
-$('irac-n-filter').innerHTML='<option value="">Todos los códigos IRAC-N verificados</option>'+[...new Set([...store.products.values()].flatMap(p=>C.nematicideIracSummary(p).codes))].sort(C.compare).map(code=>`<option value="${h(code)}">IRAC-N ${h(code)}</option>`).join('');
-for(const [id,key]of [['crop-filter','crop'],['pest-filter','pestKey'],['type-filter','type'],['status-filter','status'],['category-filter','category'],['frac-filter','frac'],['irac-n-filter','iracN'],['application-filter','application']])$(id).addEventListener('change',e=>{clearTimeout(timer);state[key]=e.target.value;state.page=1;render();});
+for(const [id,key]of [['type-filter','type'],['status-filter','status'],['category-filter','category'],['application-filter','application']])$(id).addEventListener('change',e=>{clearTimeout(timer);state[key]=e.target.value;state.page=1;render();});
 $('include-inventory').addEventListener('change',e=>{clearTimeout(timer);state.view=e.target.checked?'inventory':'uses';state.page=1;render();});
 $('filters-toggle').addEventListener('click',()=>setExtraOpen($('extra-filters').hidden));
 $('browse-all').addEventListener('click',()=>{state.browse=true;state.page=1;render();});

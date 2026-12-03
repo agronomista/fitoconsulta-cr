@@ -1,4 +1,4 @@
-# Cobertura del lote publicado de FitoConsulta CR
+# Cobertura del lote candidato de FitoConsulta CR
 
 Consulta documental independiente. No certifica vigencia jurídica ni recomienda aplicaciones.
 
