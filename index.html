@@ -4,11 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163d32">
 <meta name="description" content="Consulta registros del SFE por molécula o nombre comercial. Revisa los cultivos, plagas o malezas y dosis dentro de cada ficha.">
 <title>FitoConsulta CR · Consulta simple</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/roboto.css"><link rel="stylesheet" href="styles.css?v=auto-2">
-<script defer src="data.js"></script><script defer src="release_changes.js?v=public-2.0.4-1"></script><script defer src="core.js"></script><script defer src="app.js?v=auto-5"></script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/roboto.css"><link rel="stylesheet" href="styles.css?v=offline-1">
+<script defer src="data.js"></script><script defer src="release_changes.js"></script><script defer src="core.js"></script><script defer src="app.js?v=auto-4"></script><script defer src="offline.js?v=2.1.0"></script>
 </head>
 <body>
 <a class="skip-link" href="#consulta">Saltar a la consulta</a>
+<div id="offline-status" class="offline-status" role="status" aria-live="polite" hidden></div>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C9 2 3 8 6 15c4 7 15 3 14-11Z"/><path d="M4 21 16 9M9 16v-5m0 5h5"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
@@ -42,5 +43,6 @@
 <dialog id="method-dialog" class="method-dialog" aria-labelledby="method-title"><div class="modal-header"><div><p class="eyebrow">TRANSPARENCIA</p><h2 id="method-title">Fuente y alcance</h2></div><button class="icon-button" id="method-close" aria-label="Cerrar metodología"><svg><use href="#i-close"/></svg></button></div><div id="method-content" class="method-body"></div></dialog>
 <aside class="update-widget" id="update-widget" hidden><section class="update-panel" id="update-panel" aria-labelledby="update-title" hidden><header class="update-header"><div><p class="eyebrow">ÚLTIMA ACTUALIZACIÓN</p><h2 id="update-title">¿Qué cambió?</h2></div><button class="icon-button" id="update-close" aria-label="Cerrar novedades"><svg><use href="#i-close"/></svg></button></header><div class="update-message" id="update-message"></div></section><button class="update-trigger" id="update-open" type="button" aria-label="Ver novedades de la última actualización" aria-expanded="false" aria-controls="update-panel"><svg><use href="#i-message"/></svg><span class="update-dot" aria-hidden="true"></span></button></aside>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="offline-ready-toast" id="offline-ready-toast" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span><span>Disponible sin conexión</span><button id="offline-ready-close" type="button" aria-label="Cerrar">×</button></div>
 <noscript><p class="fatal-error">Activa JavaScript para usar los filtros. Los CSV originales siguen disponibles en la carpeta nacional_todos_cultivos.</p></noscript>
 </body></html>
