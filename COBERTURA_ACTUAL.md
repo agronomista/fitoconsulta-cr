@@ -2,16 +2,16 @@
 
 Consulta documental independiente. No certifica vigencia jurídica ni recomienda aplicaciones.
 
-Fechas originales de censo: 2026-12-02T01:02:04+00:00, 2026-12-02T06:19:38+00:00, 2026-12-02T10:17:46+00:00, 2026-12-02T15:52:07+00:00, 2026-12-02T16:14:49+00:00.
+Fechas originales de censo: 2026-12-07T12:00:36+00:00, 2026-12-07T15:56:21+00:00, 2026-12-07T20:13:38+00:00, 2026-12-07T23:34:45+00:00, 2026-12-07T23:57:13+00:00.
 
 | Grupo | Activos | Con fichas | Fichas | Filas |
 |---|---:|---:|---:|---:|
-| fungicida | 761 | 567 | 3631 | 6405 |
-| herbicida | 1009 | 720 | 3484 | 40131 |
-| insecticida | 776 | 544 | 3111 | 6898 |
+| fungicida | 763 | 567 | 3631 | 6418 |
+| herbicida | 1009 | 720 | 3485 | 40597 |
+| insecticida | 776 | 544 | 3111 | 6899 |
 | nematicida | 81 | 56 | 360 | 1010 |
 | bactericida | 31 | 26 | 235 | 597 |
 
-Totales conciliados: `{"inventory": 2562, "productsWithUses": 1844, "uses": 10294, "rows": 53541, "crops": 236}`.
+Totales conciliados: `{"inventory": 2564, "productsWithUses": 1844, "uses": 10295, "rows": 54021, "crops": 236}`.
 
 Se conservan dosis, unidades, restricciones y datos faltantes por registro y ficha. Los códigos FRAC/HRAC/IRAC se reutilizan solo de entradas exactas revisadas; no se han actualizado sus fuentes. La revisión semanal no implica actualización automática del catálogo de clasificadores. El manifiesto documental conserva fuentes y hashes. Las evidencias y logs no se publican.
