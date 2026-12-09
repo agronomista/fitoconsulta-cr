@@ -1,26 +1,58 @@
 {
   "schemaVersion": "1.0",
-  "eventId": "chg-084b67c200a1a56fe4b4",
-  "previousRelease": "github-pages-2.1.2-20261203T034034Z",
-  "newRelease": "github-pages-2.1.3-20261203T192000Z",
+  "eventId": "chg-69265377ad7f8beae5df",
+  "previousRelease": "github-pages-2.1.3-20261203T192000Z",
+  "newRelease": "candidate:finalization-20261209T003624Z-13d82ad1c0ad",
   "channel": "public",
   "dates": {
     "sources": {
-      "fungicida": "2026-12-02T01:02:04+00:00",
-      "herbicida": "2026-12-02T06:19:38+00:00",
-      "insecticida": "2026-12-02T10:17:46+00:00",
-      "nematicida": "2026-12-02T15:52:07+00:00",
-      "bactericida": "2026-12-02T16:14:49+00:00"
+      "fungicida": "2026-12-07T12:00:36+00:00",
+      "herbicida": "2026-12-07T15:56:21+00:00",
+      "insecticida": "2026-12-07T20:13:38+00:00",
+      "nematicida": "2026-12-07T23:34:45+00:00",
+      "bactericida": "2026-12-07T23:57:13+00:00"
     },
-    "generatedAt": "2026-12-03T19:20:35+00:00",
-    "publishedAt": "2026-12-03T19:20:35+00:00",
-    "lastCheckedAt": "2026-12-02T16:31:25.142477+00:00"
+    "generatedAt": "2026-12-08T12:42:45+00:00",
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-08T12:45:03.987641+00:00"
   },
   "changes": {
     "sfe": {
-      "productsAdded": [],
+      "productsAdded": [
+        "5499",
+        "5501"
+      ],
       "productsRemoved": [],
-      "productsModified": {},
+      "productsModified": {
+        "3588": [
+          "name"
+        ],
+        "3676": [
+          "name"
+        ],
+        "3731": [
+          "name"
+        ],
+        "3958": [
+          "recommendations"
+        ],
+        "4189": [
+          "recommendations"
+        ],
+        "4374": [
+          "name"
+        ],
+        "4862": [
+          "name"
+        ],
+        "8702352": [
+          "name",
+          "recommendations"
+        ],
+        "8702403": [
+          "name"
+        ]
+      },
       "crops": {
         "added": [],
         "removed": [],
@@ -28,13 +60,15 @@
         "different": false
       },
       "ingredients": {
-        "added": [],
+        "added": [
+          "mfd4d2e53b844"
+        ],
         "removed": [],
         "changed": [],
-        "different": false
+        "different": true
       },
-      "useRowsAdded": 0,
-      "useRowsRemoved": 0
+      "useRowsAdded": 55,
+      "useRowsRemoved": 54
     },
     "scientific": {
       "hrac": {
@@ -44,10 +78,12 @@
         "different": false
       },
       "frac": {
-        "added": [],
+        "added": [
+          "mfd4d2e53b844"
+        ],
         "removed": [],
         "changed": [],
-        "different": false
+        "different": true
       },
       "irac": {
         "added": [],
@@ -64,21 +100,41 @@
     },
     "functional": [
       {
-        "id": "clear-search-button",
-        "summary": "El botón «Limpiar búsqueda» ofrece un área táctil de 44 px, ancho mínimo de 160 px en escritorio y ancho completo en móvil.",
-        "evidence": "VALIDACION_MEJORA_BOTON_LIMPIAR_BUSQUEDA_FITOCONSULTA.md"
+        "id": "structured-release-changes",
+        "summary": "Registro estructurado y versionado de novedades independiente de la base agronómica.",
+        "evidence": "Autorización del 1 de diciembre de 2026 e informe DIAGNOSTICO_MODULO_ULTIMA_ACTUALIZACION.md."
+      },
+      {
+        "id": "release-history",
+        "summary": "Historial consultable de actualizaciones separado por canal privado y público.",
+        "evidence": "Autorización del 1 de diciembre de 2026."
+      },
+      {
+        "id": "update-panel-sections",
+        "summary": "Panel de novedades organizado por datos SFE, clasificaciones, mejoras y correcciones.",
+        "evidence": "Autorización del 1 de diciembre de 2026."
       }
     ],
     "technical": [
       {
-        "id": "stable-updater-2.1.3",
-        "summary": "Actualizador 2.1.3 estable, independiente e inmutable.",
-        "evidence": "VALIDACION_PUBLICACION_FITOCONSULTA_2.1.3.md"
+        "id": "five-category-updater",
+        "summary": "Actualizador preparado para preservar fungicidas, herbicidas, insecticidas, nematicidas y bactericidas.",
+        "evidence": "Diagnóstico aprobado DIAGNOSTICO_MODULO_ULTIMA_ACTUALIZACION.md."
       },
       {
-        "id": "offline-cache-2.1.3",
-        "summary": "Caché offline versionada para distribuir el cambio sin borrado manual.",
-        "evidence": "VALIDACION_PUBLICACION_FITOCONSULTA_2.1.3.md"
+        "id": "four-classifier-guard",
+        "summary": "Controles contra pérdida de FRAC, HRAC, IRAC e IRAC-N.",
+        "evidence": "Diagnóstico aprobado y auditorías FRAC/IRAC-N 2026."
+      },
+      {
+        "id": "channel-baselines",
+        "summary": "Referencias aceptadas independientes para los canales privado y público.",
+        "evidence": "Autorización del 1 de diciembre de 2026."
+      },
+      {
+        "id": "resumable-autonomous-extraction",
+        "summary": "Ejecución manual autónoma y reanudable con checkpoints atómicos y estados verificables.",
+        "evidence": "Autorización del 1 de diciembre de 2026 e informe DIAGNOSTICO_INTERRUPCION_Y_REANUDACION_FITOCONSULTA.md."
       }
     ]
   },
@@ -91,23 +147,37 @@
       "crops": 236
     },
     "after": {
-      "inventory": 2562,
+      "inventory": 2564,
       "productsWithUses": 1844,
-      "uses": 10294,
-      "rows": 53541,
+      "uses": 10295,
+      "rows": 54021,
       "crops": 236
     }
   },
   "affected": {
-    "products": [],
+    "products": [
+      "3588",
+      "3676",
+      "3731",
+      "3958",
+      "4189",
+      "4374",
+      "4862",
+      "5499",
+      "5501",
+      "8702352",
+      "8702403"
+    ],
     "crops": [],
-    "ingredients": []
+    "ingredients": [
+      "mfd4d2e53b844"
+    ]
   },
   "fileHashes": {
     "app.js": "6b2f4c39e784c77ce1e5735e19711e73eddfcb9cf8ed406cc46eb33d785b3f03",
     "core.js": "b34277a34b27333d5446cbb1eb927170368d7e3e5701fb53bfb1bf612ad470fa",
-    "data.js": "7f5d1a5af063dd26fa56a94cdef7d16a4c6db85ee034093faae994e2e520872e",
-    "data_manifest.json": "7ec17849458956788ccfa3e9de3b512cd5894bfcd3079a6d6f1d8d1653579556",
+    "data.js": "4407828318d5e16e885e0ea201344d38a0cff9563a98f3f8c9f1509b6d4f1f73",
+    "data_manifest.json": "b5434cbd528f5cd6923aa68646cc18a800be9511c10b0ba064e81d9fe02ba6bb",
     "favicon.svg": "54d87514a4e17a314403a16f6c09086b8a5bb3b56dc66c5870ee86729794bcfe",
     "fonts/OFL.txt": "7d96701533d059cfd4191a85ecfd159e262527abd737eae6d9fb533844c70410",
     "fonts/README.md": "752150f2215cbfaf0e177e59a0aecd8cca089fb8d8f56cdfbb66399158481553",
@@ -116,25 +186,2722 @@
     "styles.css": "135a4097abebcd62ec9455a995192b3e3c5740e20e4bab223e8eba8a909990c2"
   },
   "validation": {
-    "status": "passed",
-    "baseline": "BASELINE_VERIFIED",
-    "pythonTests": 109,
-    "nodeTests": 64,
-    "browserTests": 65,
-    "offlineTests": 6,
-    "scientificMonitorTests": 13,
-    "cacheUpdateTests": 3,
-    "dataUnchanged": true,
-    "scientificCatalogsUnchanged": true
+    "htmlPestFichasChecked": 10822,
+    "reconciliation": [
+      {
+        "record": "4931",
+        "original": "nacional_todos_cultivos/evidencia/4931/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4931/cultivo_001.html"
+      },
+      {
+        "record": "4931",
+        "original": "nacional_todos_cultivos/evidencia/4931/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4931/cultivo_002.html"
+      },
+      {
+        "record": "4931",
+        "original": "nacional_todos_cultivos/evidencia/4931/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4931/cultivo_003.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_002.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_001.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_003.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_004.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_005.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_006.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_007.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_009.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_010.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_011.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_012.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_013.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_008.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_014.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_014.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_015.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_015.html"
+      },
+      {
+        "record": "1585",
+        "original": "insecticidas_todos_cultivos/evidencia/1585/cultivo_016.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1585/cultivo_016.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_002.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_001.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_003.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_004.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_005.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_006.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_007.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_008.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_009.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_010.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_011.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_012.html"
+      },
+      {
+        "record": "8702375",
+        "original": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702375/cultivo_013.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_001.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_002.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_003.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_004.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_005.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_006.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_007.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_008.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_009.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_010.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_011.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_012.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_013.html"
+      },
+      {
+        "record": "8702381",
+        "original": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_014.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702381/cultivo_014.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_002.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_001.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_003.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_004.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_005.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_006.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_007.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_008.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_009.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_010.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_011.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_012.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_013.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_014.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_014.html"
+      },
+      {
+        "record": "8702409",
+        "original": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_015.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702409/cultivo_015.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_002.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_001.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_003.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_004.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_005.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_006.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_008.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_007.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_010.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_009.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_011.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_013.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_012.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_014.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_014.html"
+      },
+      {
+        "record": "2081",
+        "original": "insecticidas_todos_cultivos/evidencia/2081/cultivo_015.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2081/cultivo_015.html"
+      },
+      {
+        "record": "990",
+        "original": "insecticidas_todos_cultivos/evidencia/990/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/990/cultivo_002.html"
+      },
+      {
+        "record": "990",
+        "original": "insecticidas_todos_cultivos/evidencia/990/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/990/cultivo_001.html"
+      },
+      {
+        "record": "990",
+        "original": "insecticidas_todos_cultivos/evidencia/990/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/990/cultivo_003.html"
+      },
+      {
+        "record": "990",
+        "original": "insecticidas_todos_cultivos/evidencia/990/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/990/cultivo_005.html"
+      },
+      {
+        "record": "990",
+        "original": "insecticidas_todos_cultivos/evidencia/990/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/990/cultivo_004.html"
+      },
+      {
+        "record": "990",
+        "original": "insecticidas_todos_cultivos/evidencia/990/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/990/cultivo_006.html"
+      },
+      {
+        "record": "990",
+        "original": "insecticidas_todos_cultivos/evidencia/990/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/990/cultivo_007.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_001.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_002.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_003.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_004.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_005.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_006.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_008.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_007.html"
+      },
+      {
+        "record": "1946",
+        "original": "insecticidas_todos_cultivos/evidencia/1946/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1946/cultivo_009.html"
+      },
+      {
+        "record": "2966",
+        "original": "insecticidas_todos_cultivos/evidencia/2966/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2966/cultivo_001.html"
+      },
+      {
+        "record": "2966",
+        "original": "insecticidas_todos_cultivos/evidencia/2966/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2966/cultivo_002.html"
+      },
+      {
+        "record": "2966",
+        "original": "insecticidas_todos_cultivos/evidencia/2966/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2966/cultivo_003.html"
+      },
+      {
+        "record": "2966",
+        "original": "insecticidas_todos_cultivos/evidencia/2966/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2966/cultivo_004.html"
+      },
+      {
+        "record": "2966",
+        "original": "insecticidas_todos_cultivos/evidencia/2966/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2966/cultivo_005.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_001.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_002.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_003.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_004.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_005.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_006.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_008.html"
+      },
+      {
+        "record": "3060",
+        "original": "insecticidas_todos_cultivos/evidencia/3060/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3060/cultivo_007.html"
+      },
+      {
+        "record": "5203",
+        "original": "insecticidas_todos_cultivos/evidencia/5203/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/5203/cultivo_001.html"
+      },
+      {
+        "record": "5203",
+        "original": "insecticidas_todos_cultivos/evidencia/5203/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/5203/cultivo_002.html"
+      },
+      {
+        "record": "5203",
+        "original": "insecticidas_todos_cultivos/evidencia/5203/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/5203/cultivo_003.html"
+      },
+      {
+        "record": "5203",
+        "original": "insecticidas_todos_cultivos/evidencia/5203/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/5203/cultivo_004.html"
+      },
+      {
+        "record": "5203",
+        "original": "insecticidas_todos_cultivos/evidencia/5203/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/5203/cultivo_005.html"
+      },
+      {
+        "record": "5203",
+        "original": "insecticidas_todos_cultivos/evidencia/5203/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/5203/cultivo_006.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_001.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_002.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_003.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_004.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_005.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_006.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_007.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_009.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_010.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_011.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_008.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_012.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_013.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_014.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_014.html"
+      },
+      {
+        "record": "1755",
+        "original": "insecticidas_todos_cultivos/evidencia/1755/cultivo_015.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1755/cultivo_015.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_001.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_002.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_003.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_004.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_005.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_006.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_007.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_009.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_010.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_008.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_011.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_012.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_013.html"
+      },
+      {
+        "record": "414",
+        "original": "insecticidas_todos_cultivos/evidencia/414/cultivo_014.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/414/cultivo_014.html"
+      },
+      {
+        "record": "4634",
+        "original": "insecticidas_todos_cultivos/evidencia/4634/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4634/cultivo_001.html"
+      },
+      {
+        "record": "4634",
+        "original": "insecticidas_todos_cultivos/evidencia/4634/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4634/cultivo_002.html"
+      },
+      {
+        "record": "4634",
+        "original": "insecticidas_todos_cultivos/evidencia/4634/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4634/cultivo_003.html"
+      },
+      {
+        "record": "4634",
+        "original": "insecticidas_todos_cultivos/evidencia/4634/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4634/cultivo_004.html"
+      },
+      {
+        "record": "4634",
+        "original": "insecticidas_todos_cultivos/evidencia/4634/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4634/cultivo_005.html"
+      },
+      {
+        "record": "4634",
+        "original": "insecticidas_todos_cultivos/evidencia/4634/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4634/cultivo_006.html"
+      },
+      {
+        "record": "2217",
+        "original": "insecticidas_todos_cultivos/evidencia/2217/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2217/cultivo_001.html"
+      },
+      {
+        "record": "2217",
+        "original": "insecticidas_todos_cultivos/evidencia/2217/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2217/cultivo_002.html"
+      },
+      {
+        "record": "2217",
+        "original": "insecticidas_todos_cultivos/evidencia/2217/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2217/cultivo_004.html"
+      },
+      {
+        "record": "2217",
+        "original": "insecticidas_todos_cultivos/evidencia/2217/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2217/cultivo_003.html"
+      },
+      {
+        "record": "3271",
+        "original": "insecticidas_todos_cultivos/evidencia/3271/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3271/cultivo_001.html"
+      },
+      {
+        "record": "3271",
+        "original": "insecticidas_todos_cultivos/evidencia/3271/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3271/cultivo_002.html"
+      },
+      {
+        "record": "3271",
+        "original": "insecticidas_todos_cultivos/evidencia/3271/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3271/cultivo_003.html"
+      },
+      {
+        "record": "3271",
+        "original": "insecticidas_todos_cultivos/evidencia/3271/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3271/cultivo_004.html"
+      },
+      {
+        "record": "3271",
+        "original": "insecticidas_todos_cultivos/evidencia/3271/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3271/cultivo_005.html"
+      },
+      {
+        "record": "3290",
+        "original": "insecticidas_todos_cultivos/evidencia/3290/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3290/cultivo_001.html"
+      },
+      {
+        "record": "3290",
+        "original": "insecticidas_todos_cultivos/evidencia/3290/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3290/cultivo_002.html"
+      },
+      {
+        "record": "3290",
+        "original": "insecticidas_todos_cultivos/evidencia/3290/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3290/cultivo_003.html"
+      },
+      {
+        "record": "3290",
+        "original": "insecticidas_todos_cultivos/evidencia/3290/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3290/cultivo_004.html"
+      },
+      {
+        "record": "5447",
+        "original": "nacional_todos_cultivos/evidencia/5447/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/5447/cultivo_001.html"
+      },
+      {
+        "record": "5447",
+        "original": "nacional_todos_cultivos/evidencia/5447/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/5447/cultivo_002.html"
+      },
+      {
+        "record": "5447",
+        "original": "nacional_todos_cultivos/evidencia/5447/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/5447/cultivo_004.html"
+      },
+      {
+        "record": "5447",
+        "original": "nacional_todos_cultivos/evidencia/5447/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/5447/cultivo_003.html"
+      },
+      {
+        "record": "5447",
+        "original": "nacional_todos_cultivos/evidencia/5447/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/5447/cultivo_005.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_001.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_002.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_003.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_004.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_005.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_006.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_007.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_009.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_010.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_011.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_008.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_012.html"
+      },
+      {
+        "record": "1792",
+        "original": "insecticidas_todos_cultivos/evidencia/1792/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/1792/cultivo_013.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_001.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_002.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_003.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_004.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_005.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_007.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_008.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_009.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_006.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_010.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_011.html"
+      },
+      {
+        "record": "3238",
+        "original": "insecticidas_todos_cultivos/evidencia/3238/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3238/cultivo_012.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_001.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_002.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_003.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_005.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_006.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_004.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_007.html"
+      },
+      {
+        "record": "8702211",
+        "original": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702211/cultivo_008.html"
+      },
+      {
+        "record": "8702238",
+        "original": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_001.html"
+      },
+      {
+        "record": "8702238",
+        "original": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_002.html"
+      },
+      {
+        "record": "8702238",
+        "original": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_003.html"
+      },
+      {
+        "record": "8702238",
+        "original": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_004.html"
+      },
+      {
+        "record": "8702238",
+        "original": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_006.html"
+      },
+      {
+        "record": "8702238",
+        "original": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_007.html"
+      },
+      {
+        "record": "8702238",
+        "original": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702238/cultivo_005.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_001.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_002.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_003.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_004.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_005.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_007.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_008.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_009.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_006.html"
+      },
+      {
+        "record": "8702241",
+        "original": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702241/cultivo_010.html"
+      },
+      {
+        "record": "8702261",
+        "original": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_001.html"
+      },
+      {
+        "record": "8702261",
+        "original": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_002.html"
+      },
+      {
+        "record": "8702261",
+        "original": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_003.html"
+      },
+      {
+        "record": "8702261",
+        "original": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_005.html"
+      },
+      {
+        "record": "8702261",
+        "original": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_006.html"
+      },
+      {
+        "record": "8702261",
+        "original": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_004.html"
+      },
+      {
+        "record": "8702261",
+        "original": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702261/cultivo_007.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_001.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_002.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_003.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_004.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_005.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_006.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_007.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_008.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_009.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_011.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_011.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_012.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_012.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_013.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_013.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_010.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_014.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_014.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_015.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_015.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_016.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_016.html"
+      },
+      {
+        "record": "8702264",
+        "original": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_017.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702264/cultivo_017.html"
+      },
+      {
+        "record": "8702410",
+        "original": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_001.html"
+      },
+      {
+        "record": "8702410",
+        "original": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_002.html"
+      },
+      {
+        "record": "8702410",
+        "original": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_003.html"
+      },
+      {
+        "record": "8702410",
+        "original": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_004.html"
+      },
+      {
+        "record": "8702410",
+        "original": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702410/cultivo_005.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_007.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_001.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_002.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_003.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_004.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_005.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_006.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_009.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_008.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_007.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_001.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_002.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_009.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_009.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_003.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_005.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_004.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_010.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_006.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_008.html"
+      },
+      {
+        "record": "4913",
+        "original": "insecticidas_todos_cultivos/evidencia/4913/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4913/cultivo_001.html"
+      },
+      {
+        "record": "4913",
+        "original": "insecticidas_todos_cultivos/evidencia/4913/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4913/cultivo_002.html"
+      },
+      {
+        "record": "2967",
+        "original": "insecticidas_todos_cultivos/evidencia/2967/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2967/cultivo_001.html"
+      },
+      {
+        "record": "2967",
+        "original": "insecticidas_todos_cultivos/evidencia/2967/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2967/cultivo_002.html"
+      },
+      {
+        "record": "2967",
+        "original": "insecticidas_todos_cultivos/evidencia/2967/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2967/cultivo_003.html"
+      },
+      {
+        "record": "2967",
+        "original": "insecticidas_todos_cultivos/evidencia/2967/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/2967/cultivo_004.html"
+      },
+      {
+        "record": "3343",
+        "original": "insecticidas_todos_cultivos/evidencia/3343/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3343/cultivo_001.html"
+      },
+      {
+        "record": "3343",
+        "original": "insecticidas_todos_cultivos/evidencia/3343/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3343/cultivo_002.html"
+      },
+      {
+        "record": "3343",
+        "original": "insecticidas_todos_cultivos/evidencia/3343/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3343/cultivo_003.html"
+      },
+      {
+        "record": "3343",
+        "original": "insecticidas_todos_cultivos/evidencia/3343/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3343/cultivo_004.html"
+      },
+      {
+        "record": "3396",
+        "original": "insecticidas_todos_cultivos/evidencia/3396/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3396/cultivo_001.html"
+      },
+      {
+        "record": "3845",
+        "original": "insecticidas_todos_cultivos/evidencia/3845/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3845/cultivo_001.html"
+      },
+      {
+        "record": "3845",
+        "original": "insecticidas_todos_cultivos/evidencia/3845/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3845/cultivo_002.html"
+      },
+      {
+        "record": "3966",
+        "original": "insecticidas_todos_cultivos/evidencia/3966/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3966/cultivo_001.html"
+      },
+      {
+        "record": "3966",
+        "original": "insecticidas_todos_cultivos/evidencia/3966/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3966/cultivo_002.html"
+      },
+      {
+        "record": "3966",
+        "original": "insecticidas_todos_cultivos/evidencia/3966/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3966/cultivo_003.html"
+      },
+      {
+        "record": "3966",
+        "original": "insecticidas_todos_cultivos/evidencia/3966/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3966/cultivo_004.html"
+      },
+      {
+        "record": "3966",
+        "original": "insecticidas_todos_cultivos/evidencia/3966/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/3966/cultivo_005.html"
+      },
+      {
+        "record": "8702295",
+        "original": "insecticidas_todos_cultivos/evidencia/8702295/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702295/cultivo_001.html"
+      },
+      {
+        "record": "8702295",
+        "original": "insecticidas_todos_cultivos/evidencia/8702295/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702295/cultivo_002.html"
+      },
+      {
+        "record": "8702295",
+        "original": "insecticidas_todos_cultivos/evidencia/8702295/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702295/cultivo_003.html"
+      },
+      {
+        "record": "8702296",
+        "original": "insecticidas_todos_cultivos/evidencia/8702296/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702296/cultivo_001.html"
+      },
+      {
+        "record": "8702296",
+        "original": "insecticidas_todos_cultivos/evidencia/8702296/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702296/cultivo_002.html"
+      },
+      {
+        "record": "8702296",
+        "original": "insecticidas_todos_cultivos/evidencia/8702296/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/8702296/cultivo_003.html"
+      },
+      {
+        "record": "4467",
+        "original": "insecticidas_todos_cultivos/evidencia/4467/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4467/cultivo_001.html"
+      },
+      {
+        "record": "4467",
+        "original": "insecticidas_todos_cultivos/evidencia/4467/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4467/cultivo_002.html"
+      },
+      {
+        "record": "4467",
+        "original": "insecticidas_todos_cultivos/evidencia/4467/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4467/cultivo_003.html"
+      },
+      {
+        "record": "4112",
+        "original": "insecticidas_todos_cultivos/evidencia/4112/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4112/cultivo_001.html"
+      },
+      {
+        "record": "4112",
+        "original": "insecticidas_todos_cultivos/evidencia/4112/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4112/cultivo_002.html"
+      },
+      {
+        "record": "4112",
+        "original": "insecticidas_todos_cultivos/evidencia/4112/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4112/cultivo_003.html"
+      },
+      {
+        "record": "4113",
+        "original": "insecticidas_todos_cultivos/evidencia/4113/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4113/cultivo_001.html"
+      },
+      {
+        "record": "4113",
+        "original": "insecticidas_todos_cultivos/evidencia/4113/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4113/cultivo_002.html"
+      },
+      {
+        "record": "4114",
+        "original": "insecticidas_todos_cultivos/evidencia/4114/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4114/cultivo_001.html"
+      },
+      {
+        "record": "4114",
+        "original": "insecticidas_todos_cultivos/evidencia/4114/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4114/cultivo_002.html"
+      },
+      {
+        "record": "4114",
+        "original": "insecticidas_todos_cultivos/evidencia/4114/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/4114/cultivo_003.html"
+      },
+      {
+        "record": "I0055",
+        "original": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_001.html"
+      },
+      {
+        "record": "I0055",
+        "original": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_002.html"
+      },
+      {
+        "record": "I0055",
+        "original": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_003.html"
+      },
+      {
+        "record": "EX 526",
+        "original": "insecticidas_todos_cultivos/evidencia/EX 526/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/EX 526/cultivo_001.html"
+      },
+      {
+        "record": "EX 188",
+        "original": "insecticidas_todos_cultivos/evidencia/EX 188/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/EX 188/cultivo_001.html"
+      },
+      {
+        "record": "EX 190",
+        "original": "insecticidas_todos_cultivos/evidencia/EX 190/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/EX 190/cultivo_001.html"
+      },
+      {
+        "record": "3136",
+        "original": "nacional_todos_cultivos/evidencia/3136/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3136/cultivo_001.html"
+      },
+      {
+        "record": "EX 454",
+        "original": "insecticidas_todos_cultivos/evidencia/EX 454/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/EX 454/cultivo_001.html"
+      },
+      {
+        "record": "EX 549",
+        "original": "insecticidas_todos_cultivos/evidencia/EX 549/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/EX 549/cultivo_001.html"
+      },
+      {
+        "record": "EX 555",
+        "original": "insecticidas_todos_cultivos/evidencia/EX 555/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/EX 555/cultivo_001.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_001.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_002.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_004.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_003.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_007.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_005.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_006.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_009.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_008.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_010.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_011.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_012.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_012.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_013.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_013.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_014.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_014.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_015.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_015.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_016.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_016.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_017.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_017.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_018.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_018.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_019.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_019.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_020.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_020.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_021.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_021.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_022.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_022.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_023.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_023.html"
+      },
+      {
+        "record": "8702333",
+        "original": "nacional_todos_cultivos/evidencia/8702333/cultivo_024.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702333/cultivo_024.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_001.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_002.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_003.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_004.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_005.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_006.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_007.html"
+      },
+      {
+        "record": "8702128",
+        "original": "nacional_todos_cultivos/evidencia/8702128/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702128/cultivo_008.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_001.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_002.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_003.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_004.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_005.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_006.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_007.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_008.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_009.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_010.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_011.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_012.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_012.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_013.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_013.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_015.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_015.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_014.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_014.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_016.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_016.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_017.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_017.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_018.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_018.html"
+      },
+      {
+        "record": "4481",
+        "original": "nacional_todos_cultivos/evidencia/4481/cultivo_019.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4481/cultivo_019.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_001.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_002.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_003.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_004.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_005.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_006.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_007.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_008.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_009.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_010.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_011.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_012.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_012.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_013.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_013.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_014.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_014.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_016.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_016.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_015.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_015.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_017.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_017.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_018.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_018.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_019.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_019.html"
+      },
+      {
+        "record": "B4141",
+        "original": "nacional_todos_cultivos/evidencia/B4141/cultivo_020.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B4141/cultivo_020.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_001.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_002.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_003.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_004.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_005.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_006.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_007.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_008.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_009.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_010.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_011.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_012.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_012.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_014.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_014.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_015.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_015.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_013.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_013.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_016.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_016.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_017.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_017.html"
+      },
+      {
+        "record": "3175",
+        "original": "nacional_todos_cultivos/evidencia/3175/cultivo_018.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3175/cultivo_018.html"
+      },
+      {
+        "record": "506",
+        "original": "nacional_todos_cultivos/evidencia/506/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/506/cultivo_001.html"
+      },
+      {
+        "record": "506",
+        "original": "nacional_todos_cultivos/evidencia/506/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/506/cultivo_002.html"
+      },
+      {
+        "record": "506",
+        "original": "nacional_todos_cultivos/evidencia/506/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/506/cultivo_003.html"
+      },
+      {
+        "record": "506",
+        "original": "nacional_todos_cultivos/evidencia/506/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/506/cultivo_004.html"
+      },
+      {
+        "record": "506",
+        "original": "nacional_todos_cultivos/evidencia/506/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/506/cultivo_005.html"
+      },
+      {
+        "record": "8702407",
+        "original": "nacional_todos_cultivos/evidencia/8702407/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702407/cultivo_001.html"
+      },
+      {
+        "record": "8702407",
+        "original": "nacional_todos_cultivos/evidencia/8702407/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702407/cultivo_002.html"
+      },
+      {
+        "record": "8702407",
+        "original": "nacional_todos_cultivos/evidencia/8702407/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702407/cultivo_003.html"
+      },
+      {
+        "record": "8702407",
+        "original": "nacional_todos_cultivos/evidencia/8702407/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/8702407/cultivo_004.html"
+      },
+      {
+        "record": "3700",
+        "original": "nacional_todos_cultivos/evidencia/3700/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3700/cultivo_002.html"
+      },
+      {
+        "record": "3700",
+        "original": "nacional_todos_cultivos/evidencia/3700/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3700/cultivo_001.html"
+      },
+      {
+        "record": "3700",
+        "original": "nacional_todos_cultivos/evidencia/3700/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3700/cultivo_003.html"
+      },
+      {
+        "record": "3700",
+        "original": "nacional_todos_cultivos/evidencia/3700/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3700/cultivo_004.html"
+      },
+      {
+        "record": "3700",
+        "original": "nacional_todos_cultivos/evidencia/3700/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3700/cultivo_005.html"
+      },
+      {
+        "record": "3700",
+        "original": "nacional_todos_cultivos/evidencia/3700/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3700/cultivo_007.html"
+      },
+      {
+        "record": "3700",
+        "original": "nacional_todos_cultivos/evidencia/3700/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3700/cultivo_006.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_001.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_002.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_005.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_006.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_003.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_004.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_007.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_008.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_009.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_010.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_011.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_012.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_012.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_013.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_013.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_014.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_014.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_015.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_015.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_016.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_016.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_017.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_017.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_018.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_018.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_020.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_020.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_019.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_019.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_021.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_021.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_023.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_023.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_022.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_022.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_024.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_024.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_025.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_025.html"
+      },
+      {
+        "record": "3387",
+        "original": "nacional_todos_cultivos/evidencia/3387/cultivo_026.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3387/cultivo_026.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_001.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_002.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_005.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_006.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_003.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_004.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_007.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_008.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_009.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_010.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_011.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_012.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_012.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_013.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_013.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_015.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_015.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_017.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_017.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_014.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_014.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_016.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_016.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_018.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_018.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_019.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_019.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_020.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_020.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_021.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_021.html"
+      },
+      {
+        "record": "4866",
+        "original": "nacional_todos_cultivos/evidencia/4866/cultivo_022.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4866/cultivo_022.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_001.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_002.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_003.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_004.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_005.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_006.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_007.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_008.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_010.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_011.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_009.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_012.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_012.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_013.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_013.html"
+      },
+      {
+        "record": "3180",
+        "original": "nacional_todos_cultivos/evidencia/3180/cultivo_014.html",
+        "canonical": "nacional_todos_cultivos/evidencia/3180/cultivo_014.html"
+      },
+      {
+        "record": "2415",
+        "original": "nacional_todos_cultivos/evidencia/2415/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/2415/cultivo_001.html"
+      },
+      {
+        "record": "2415",
+        "original": "nacional_todos_cultivos/evidencia/2415/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/2415/cultivo_003.html"
+      },
+      {
+        "record": "2415",
+        "original": "nacional_todos_cultivos/evidencia/2415/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/2415/cultivo_002.html"
+      },
+      {
+        "record": "2415",
+        "original": "nacional_todos_cultivos/evidencia/2415/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/2415/cultivo_004.html"
+      },
+      {
+        "record": "2415",
+        "original": "nacional_todos_cultivos/evidencia/2415/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/2415/cultivo_005.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_001.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_002.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_003.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_006.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_005.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_007.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_008.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_009.html"
+      },
+      {
+        "record": "4528",
+        "original": "nacional_todos_cultivos/evidencia/4528/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4528/cultivo_004.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_001.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_002.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_003.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_004.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_005.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_006.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_008.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_007.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_009.html"
+      },
+      {
+        "record": "870214",
+        "original": "nacional_todos_cultivos/evidencia/870214/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870214/cultivo_010.html"
+      },
+      {
+        "record": "870282",
+        "original": "nacional_todos_cultivos/evidencia/870282/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870282/cultivo_001.html"
+      },
+      {
+        "record": "870282",
+        "original": "nacional_todos_cultivos/evidencia/870282/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870282/cultivo_002.html"
+      },
+      {
+        "record": "870282",
+        "original": "nacional_todos_cultivos/evidencia/870282/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870282/cultivo_004.html"
+      },
+      {
+        "record": "870282",
+        "original": "nacional_todos_cultivos/evidencia/870282/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870282/cultivo_003.html"
+      },
+      {
+        "record": "870282",
+        "original": "nacional_todos_cultivos/evidencia/870282/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870282/cultivo_005.html"
+      },
+      {
+        "record": "870282",
+        "original": "nacional_todos_cultivos/evidencia/870282/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/870282/cultivo_006.html"
+      },
+      {
+        "record": "4910",
+        "original": "nacional_todos_cultivos/evidencia/4910/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4910/cultivo_001.html"
+      },
+      {
+        "record": "4910",
+        "original": "nacional_todos_cultivos/evidencia/4910/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4910/cultivo_002.html"
+      },
+      {
+        "record": "4910",
+        "original": "nacional_todos_cultivos/evidencia/4910/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4910/cultivo_003.html"
+      },
+      {
+        "record": "4910",
+        "original": "nacional_todos_cultivos/evidencia/4910/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4910/cultivo_005.html"
+      },
+      {
+        "record": "4910",
+        "original": "nacional_todos_cultivos/evidencia/4910/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4910/cultivo_004.html"
+      },
+      {
+        "record": "4910",
+        "original": "nacional_todos_cultivos/evidencia/4910/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4910/cultivo_006.html"
+      },
+      {
+        "record": "4910",
+        "original": "nacional_todos_cultivos/evidencia/4910/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4910/cultivo_007.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_001.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_002.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_003.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_003.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_004.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_004.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_005.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_005.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_006.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_006.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_007.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_007.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_008.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_008.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_009.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_009.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_010.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_010.html"
+      },
+      {
+        "record": "4019",
+        "original": "nacional_todos_cultivos/evidencia/4019/cultivo_011.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4019/cultivo_011.html"
+      },
+      {
+        "record": "4142",
+        "original": "nacional_todos_cultivos/evidencia/4142/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4142/cultivo_001.html"
+      },
+      {
+        "record": "4876",
+        "original": "nacional_todos_cultivos/evidencia/4876/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4876/cultivo_001.html"
+      },
+      {
+        "record": "4844",
+        "original": "nacional_todos_cultivos/evidencia/4844/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4844/cultivo_001.html"
+      },
+      {
+        "record": "4844",
+        "original": "nacional_todos_cultivos/evidencia/4844/cultivo_002.html",
+        "canonical": "nacional_todos_cultivos/evidencia/4844/cultivo_002.html"
+      },
+      {
+        "record": "B0006",
+        "original": "nacional_todos_cultivos/evidencia/B0006/cultivo_001.html",
+        "canonical": "nacional_todos_cultivos/evidencia/B0006/cultivo_001.html"
+      }
+    ],
+    "catalogBindings": [
+      {
+        "categories": [
+          "fungicida",
+          "bactericida"
+        ],
+        "systemCodeField": "fracCode",
+        "entries": 145,
+        "reviewedCatalogSha256": "13fb1a7e8d109e09086fcda6d2fa4d7f5069f4d7b855eabcfef7d89a44a35dad"
+      },
+      {
+        "categories": [
+          "herbicida"
+        ],
+        "systemCodeField": "hracCode",
+        "entries": 77,
+        "reviewedCatalogSha256": "f290f63a15e840b530044d12895b8de22d01de9055b4ff891202be891a5df9e0"
+      },
+      {
+        "categories": [
+          "insecticida"
+        ],
+        "systemCodeField": "iracCode",
+        "entries": 140,
+        "reviewedCatalogSha256": "b43ffbfe99659cd54296088273a3dfc0fb32c464d4d81f8141084cba0ccd5a04"
+      },
+      {
+        "categories": [
+          "nematicida"
+        ],
+        "systemCodeField": "code",
+        "entries": 20,
+        "reviewedCatalogSha256": "905414dc6dcdf37641ef1e8f769db8f66ce1dad5caaf2f3317511823d8966fbd"
+      }
+    ],
+    "datasetIntegrity": {
+      "products": 2564,
+      "uses": 10295,
+      "crops": 236,
+      "molecules": 361,
+      "semanticDuplicates": 0,
+      "provenanceAndClassificationsSeparated": true
+    },
+    "validationProfile": "current",
+    "regression": {
+      "unit": 64,
+      "browser": 65,
+      "skipped": 0
+    },
+    "antiRegression": {
+      "categories": [
+        "bactericida",
+        "fungicida",
+        "herbicida",
+        "insecticida",
+        "nematicida"
+      ],
+      "catalogs": [
+        "chemistry",
+        "hrac",
+        "irac",
+        "nematicideIrac"
+      ],
+      "publicFiles": 0
+    }
   },
   "reports": [
     {
-      "kind": "private-button-validation",
-      "id": "VALIDACION_MEJORA_BOTON_LIMPIAR_BUSQUEDA_FITOCONSULTA.md"
+      "kind": "candidate-validation",
+      "id": "20261208T035723Z-recovery-118f2f52"
     },
     {
-      "kind": "public-release-validation",
-      "id": "VALIDACION_PUBLICACION_FITOCONSULTA_2.1.3.md"
+      "kind": "private-public-promotion",
+      "id": "promotion-20261208T192455Z-8fad25decf29"
+    },
+    {
+      "kind": "public-finalization",
+      "id": "finalization-20261209T003624Z-13d82ad1c0ad"
     }
   ]
 }
