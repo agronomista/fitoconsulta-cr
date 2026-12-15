@@ -1,74 +1,79 @@
 {
   "schemaVersion": "1.0",
-  "eventId": "chg-69265377ad7f8beae5df",
-  "previousRelease": "github-pages-2.1.3-20261203T192000Z",
-  "newRelease": "candidate:finalization-20261209T003624Z-13d82ad1c0ad",
+  "eventId": "chg-693832b0ba7b18d73a66",
+  "previousRelease": "git:695a6983f6953eea834fb3684a78beb5a3d6efa4",
+  "newRelease": "candidate:finalization-20261215T145537Z-8dccbc805e45",
   "channel": "public",
   "dates": {
     "sources": {
-      "fungicida": "2026-12-07T12:00:36+00:00",
-      "herbicida": "2026-12-07T15:56:21+00:00",
-      "insecticida": "2026-12-07T20:13:38+00:00",
-      "nematicida": "2026-12-07T23:34:45+00:00",
-      "bactericida": "2026-12-07T23:57:13+00:00"
+      "fungicida": "2026-12-14T12:00:31+00:00",
+      "herbicida": "2026-12-14T15:42:18+00:00",
+      "insecticida": "2026-12-14T19:51:30+00:00",
+      "nematicida": "2026-12-14T23:12:35+00:00",
+      "bactericida": "2026-12-14T23:35:10+00:00"
     },
-    "generatedAt": "2026-12-08T12:42:45+00:00",
+    "generatedAt": "2026-12-15T02:13:11+00:00",
     "publishedAt": null,
-    "lastCheckedAt": "2026-12-08T12:45:03.987641+00:00"
+    "lastCheckedAt": "2026-12-15T02:15:33.522165+00:00"
   },
   "changes": {
     "sfe": {
       "productsAdded": [
-        "5499",
-        "5501"
+        "5500"
       ],
       "productsRemoved": [],
       "productsModified": {
-        "3588": [
+        "019": [
           "name"
         ],
-        "3676": [
-          "name"
-        ],
-        "3731": [
-          "name"
-        ],
-        "3958": [
-          "recommendations"
-        ],
-        "4189": [
-          "recommendations"
-        ],
-        "4374": [
-          "name"
-        ],
-        "4862": [
-          "name"
-        ],
-        "8702352": [
+        "2880": [
+          "composition",
+          "ingredients",
+          "molecules",
           "name",
+          "observations"
+        ],
+        "3196101": [
+          "composition",
+          "name",
+          "observations",
           "recommendations"
         ],
-        "8702403": [
+        "3201": [
+          "name"
+        ],
+        "3988": [
+          "observations"
+        ],
+        "4000": [
+          "name"
+        ],
+        "4475": [
+          "name"
+        ],
+        "4588": [
+          "name"
+        ],
+        "8702252": [
           "name"
         ]
       },
       "crops": {
-        "added": [],
-        "removed": [],
-        "changed": [],
-        "different": false
-      },
-      "ingredients": {
         "added": [
-          "mfd4d2e53b844"
+          "c41180d8f7688"
         ],
         "removed": [],
         "changed": [],
         "different": true
       },
+      "ingredients": {
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "different": false
+      },
       "useRowsAdded": 55,
-      "useRowsRemoved": 54
+      "useRowsRemoved": 52
     },
     "scientific": {
       "hrac": {
@@ -78,12 +83,10 @@
         "different": false
       },
       "frac": {
-        "added": [
-          "mfd4d2e53b844"
-        ],
+        "added": [],
         "removed": [],
         "changed": [],
-        "different": true
+        "different": false
       },
       "irac": {
         "added": [],
@@ -140,44 +143,43 @@
   },
   "totals": {
     "before": {
-      "inventory": 2562,
-      "productsWithUses": 1844,
-      "uses": 10294,
-      "rows": 53541,
-      "crops": 236
-    },
-    "after": {
       "inventory": 2564,
       "productsWithUses": 1844,
       "uses": 10295,
       "rows": 54021,
       "crops": 236
+    },
+    "after": {
+      "inventory": 2565,
+      "productsWithUses": 1844,
+      "uses": 10298,
+      "rows": 54104,
+      "crops": 237
     }
   },
   "affected": {
     "products": [
-      "3588",
-      "3676",
-      "3731",
-      "3958",
-      "4189",
-      "4374",
-      "4862",
-      "5499",
-      "5501",
-      "8702352",
-      "8702403"
+      "019",
+      "2880",
+      "3196101",
+      "3201",
+      "3988",
+      "4000",
+      "4475",
+      "4588",
+      "5500",
+      "8702252"
     ],
-    "crops": [],
-    "ingredients": [
-      "mfd4d2e53b844"
-    ]
+    "crops": [
+      "c41180d8f7688"
+    ],
+    "ingredients": []
   },
   "fileHashes": {
     "app.js": "6b2f4c39e784c77ce1e5735e19711e73eddfcb9cf8ed406cc46eb33d785b3f03",
     "core.js": "b34277a34b27333d5446cbb1eb927170368d7e3e5701fb53bfb1bf612ad470fa",
-    "data.js": "4407828318d5e16e885e0ea201344d38a0cff9563a98f3f8c9f1509b6d4f1f73",
-    "data_manifest.json": "b5434cbd528f5cd6923aa68646cc18a800be9511c10b0ba064e81d9fe02ba6bb",
+    "data.js": "651ac087f540e8366dd2606aab80b58b0b1a3c2f14cdb19ca5a49ef35949edbf",
+    "data_manifest.json": "1f0e9a2cd3b6e4a7d5bec5592a359977a4d2719559f8fd6bd673309cff1d5b54",
     "favicon.svg": "54d87514a4e17a314403a16f6c09086b8a5bb3b56dc66c5870ee86729794bcfe",
     "fonts/OFL.txt": "7d96701533d059cfd4191a85ecfd159e262527abd737eae6d9fb533844c70410",
     "fonts/README.md": "752150f2215cbfaf0e177e59a0aecd8cca089fb8d8f56cdfbb66399158481553",
@@ -186,7 +188,7 @@
     "styles.css": "135a4097abebcd62ec9455a995192b3e3c5740e20e4bab223e8eba8a909990c2"
   },
   "validation": {
-    "htmlPestFichasChecked": 10822,
+    "htmlPestFichasChecked": 10825,
     "reconciliation": [
       {
         "record": "4931",
@@ -1405,28 +1407,13 @@
       },
       {
         "record": "I0058",
-        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_007.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_007.html"
-      },
-      {
-        "record": "I0058",
-        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_001.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_001.html"
-      },
-      {
-        "record": "I0058",
-        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_002.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_002.html"
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_008.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_008.html"
       },
       {
         "record": "I0058",
         "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_003.html",
         "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_003.html"
-      },
-      {
-        "record": "I0058",
-        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_004.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_004.html"
       },
       {
         "record": "I0058",
@@ -1440,23 +1427,48 @@
       },
       {
         "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_007.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_007.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_002.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_002.html"
+      },
+      {
+        "record": "I0058",
         "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_009.html",
         "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_009.html"
       },
       {
         "record": "I0058",
-        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_008.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_008.html"
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_004.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_004.html"
+      },
+      {
+        "record": "I0058",
+        "original": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0058/cultivo_001.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_010.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_010.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_005.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_005.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_006.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_006.html"
       },
       {
         "record": "I0064",
         "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_007.html",
         "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_007.html"
-      },
-      {
-        "record": "I0064",
-        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_001.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_001.html"
       },
       {
         "record": "I0064",
@@ -1470,33 +1482,23 @@
       },
       {
         "record": "I0064",
-        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_003.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_003.html"
-      },
-      {
-        "record": "I0064",
-        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_005.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_005.html"
-      },
-      {
-        "record": "I0064",
         "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_004.html",
         "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_004.html"
       },
       {
         "record": "I0064",
-        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_010.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_010.html"
-      },
-      {
-        "record": "I0064",
-        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_006.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_006.html"
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_001.html"
       },
       {
         "record": "I0064",
         "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_008.html",
         "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_008.html"
+      },
+      {
+        "record": "I0064",
+        "original": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_003.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0064/cultivo_003.html"
       },
       {
         "record": "4913",
@@ -1675,11 +1677,6 @@
       },
       {
         "record": "I0055",
-        "original": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_001.html",
-        "canonical": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_001.html"
-      },
-      {
-        "record": "I0055",
         "original": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_002.html",
         "canonical": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_002.html"
       },
@@ -1687,6 +1684,11 @@
         "record": "I0055",
         "original": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_003.html",
         "canonical": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_003.html"
+      },
+      {
+        "record": "I0055",
+        "original": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_001.html",
+        "canonical": "insecticidas_todos_cultivos/evidencia/I0055/cultivo_001.html"
       },
       {
         "record": "EX 526",
@@ -2832,7 +2834,7 @@
         ],
         "systemCodeField": "fracCode",
         "entries": 145,
-        "reviewedCatalogSha256": "13fb1a7e8d109e09086fcda6d2fa4d7f5069f4d7b855eabcfef7d89a44a35dad"
+        "reviewedCatalogSha256": "95179e7bf7b3984c2a3c2135abb9bdcd42fc2d0617f18ea0555944e7754f9d1a"
       },
       {
         "categories": [
@@ -2840,7 +2842,7 @@
         ],
         "systemCodeField": "hracCode",
         "entries": 77,
-        "reviewedCatalogSha256": "f290f63a15e840b530044d12895b8de22d01de9055b4ff891202be891a5df9e0"
+        "reviewedCatalogSha256": "32ab06edbce0692a7ff4b8e1721bba4db59951dbdd2668ff4fad49179bc1365e"
       },
       {
         "categories": [
@@ -2848,7 +2850,7 @@
         ],
         "systemCodeField": "iracCode",
         "entries": 140,
-        "reviewedCatalogSha256": "b43ffbfe99659cd54296088273a3dfc0fb32c464d4d81f8141084cba0ccd5a04"
+        "reviewedCatalogSha256": "9c4993fb1b173e7e9bae35108c10ef9af9c0c6c77b48933245c33a528bb295b5"
       },
       {
         "categories": [
@@ -2856,13 +2858,13 @@
         ],
         "systemCodeField": "code",
         "entries": 20,
-        "reviewedCatalogSha256": "905414dc6dcdf37641ef1e8f769db8f66ce1dad5caaf2f3317511823d8966fbd"
+        "reviewedCatalogSha256": "9f5642847dfbd4d534454aa0e7e13dbe8bc079a300813e3c282552d3ccfad6a4"
       }
     ],
     "datasetIntegrity": {
-      "products": 2564,
-      "uses": 10295,
-      "crops": 236,
+      "products": 2565,
+      "uses": 10298,
+      "crops": 237,
       "molecules": 361,
       "semanticDuplicates": 0,
       "provenanceAndClassificationsSeparated": true
@@ -2893,15 +2895,15 @@
   "reports": [
     {
       "kind": "candidate-validation",
-      "id": "20261208T035723Z-recovery-118f2f52"
+      "id": "20261215T020000Z-revalidation-228acf47"
     },
     {
       "kind": "private-public-promotion",
-      "id": "promotion-20261208T192455Z-8fad25decf29"
+      "id": "promotion-20261215T122630Z-7ab276fd4c67"
     },
     {
       "kind": "public-finalization",
-      "id": "finalization-20261209T003624Z-13d82ad1c0ad"
+      "id": "finalization-20261215T145537Z-8dccbc805e45"
     }
   ]
 }

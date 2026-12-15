@@ -2,74 +2,74 @@
   "title": "FitoConsulta CR",
   "schemaVersion": 5,
   "source": "https://app.sfe.go.cr/SFEInsumos/aspx/Insumos/ConsultaRegistroPlaguicida.aspx",
-  "censusDate": "2026-12-07T12:00:36+00:00",
+  "censusDate": "2026-12-14T12:00:31+00:00",
   "censusDates": [
-    "2026-12-07T12:00:36+00:00",
-    "2026-12-07T15:56:21+00:00",
-    "2026-12-07T20:13:38+00:00",
-    "2026-12-07T23:34:45+00:00",
-    "2026-12-07T23:57:13+00:00"
+    "2026-12-14T12:00:31+00:00",
+    "2026-12-14T15:42:18+00:00",
+    "2026-12-14T19:51:30+00:00",
+    "2026-12-14T23:12:35+00:00",
+    "2026-12-14T23:35:10+00:00"
   ],
-  "builtAt": "2026-12-08T12:42:45+00:00",
+  "builtAt": "2026-12-15T02:13:11+00:00",
   "totals": {
-    "inventory": 2564,
+    "inventory": 2565,
     "productsWithUses": 1844,
-    "uses": 10295,
-    "rows": 54021,
-    "crops": 236
+    "uses": 10298,
+    "rows": 54104,
+    "crops": 237
   },
   "sources": [
     {
       "category": "fungicida",
       "classes": 15,
-      "censusDate": "2026-12-07T12:00:36+00:00",
-      "inventory": 763,
+      "censusDate": "2026-12-14T12:00:31+00:00",
+      "inventory": 764,
       "productsWithUses": 567,
-      "withoutUses": 196,
-      "uses": 3631,
-      "rows": 6418,
+      "withoutUses": 197,
+      "uses": 3641,
+      "rows": 6438,
       "directory": "nacional_todos_cultivos"
     },
     {
       "category": "herbicida",
       "classes": 4,
-      "censusDate": "2026-12-07T15:56:21+00:00",
+      "censusDate": "2026-12-14T15:42:18+00:00",
       "inventory": 1009,
       "productsWithUses": 720,
       "withoutUses": 289,
-      "uses": 3485,
-      "rows": 40597,
+      "uses": 3488,
+      "rows": 40662,
       "directory": "herbicidas_todos_cultivos"
     },
     {
       "category": "insecticida",
       "classes": 21,
-      "censusDate": "2026-12-07T20:13:38+00:00",
+      "censusDate": "2026-12-14T19:51:30+00:00",
       "inventory": 776,
       "productsWithUses": 544,
       "withoutUses": 232,
-      "uses": 3111,
-      "rows": 6899,
+      "uses": 3100,
+      "rows": 6896,
       "directory": "insecticidas_todos_cultivos"
     },
     {
       "category": "nematicida",
       "classes": 10,
-      "censusDate": "2026-12-07T23:34:45+00:00",
+      "censusDate": "2026-12-14T23:12:35+00:00",
       "inventory": 81,
       "productsWithUses": 56,
       "withoutUses": 25,
-      "uses": 360,
-      "rows": 1010,
+      "uses": 361,
+      "rows": 1011,
       "directory": "nematicidas_todos_cultivos"
     },
     {
       "category": "bactericida",
       "classes": 8,
-      "censusDate": "2026-12-07T23:57:13+00:00",
-      "inventory": 31,
+      "censusDate": "2026-12-14T23:35:10+00:00",
+      "inventory": 32,
       "productsWithUses": 26,
-      "withoutUses": 5,
+      "withoutUses": 6,
       "uses": 235,
       "rows": 597,
       "directory": "bactericidas_todos_cultivos"
@@ -78,31 +78,31 @@
   "validation": {
     "fungicida": {
       "clases_consultadas": 15,
-      "registros_censo": 1047,
+      "registros_censo": 1048,
       "estados_censo": {
-        "Activo": 738,
+        "Activo": 739,
         "Activo – Producto de uso restringido": 25,
         "Cancelado": 282,
         "Suspendido": 2
       },
-      "activos_incluido_uso_restringido": 763,
+      "activos_incluido_uso_restringido": 764,
       "activos_por_tipo": {
         "Químico Formulado o Sustancia Afín": 545,
-        "Ingrediente Activo Grado Técnico (IAGT)": 194,
+        "Ingrediente Activo Grado Técnico (IAGT)": 195,
         "Microbiológico": 6,
         "Botánico": 17,
         "Invertebrado": 1
       },
       "registros_con_fichas_cultivo": 567,
-      "registros_sin_fichas_cultivo": 196,
+      "registros_sin_fichas_cultivo": 197,
       "sin_cultivos_por_tipo": {
-        "Ingrediente Activo Grado Técnico (IAGT)": 194,
+        "Ingrediente Activo Grado Técnico (IAGT)": 195,
         "Invertebrado": 1,
         "Microbiológico": 1
       },
-      "filas_detalle": 6418,
-      "fichas_cultivo_verificadas": 3631,
-      "cultivos_nombre_y_cientifico_distintos": 151,
+      "filas_detalle": 6438,
+      "fichas_cultivo_verificadas": 3641,
+      "cultivos_nombre_y_cientifico_distintos": 152,
       "cultivos_catalogo": 346,
       "cultivos_catalogo_con_coincidencia": 153,
       "censo_conciliado": true,
@@ -130,8 +130,8 @@
         "Ingrediente Activo Grado Técnico (IAGT)": 286,
         "Químico Formulado o Sustancia Afín": 3
       },
-      "filas_detalle": 40597,
-      "fichas_cultivo_verificadas": 3485,
+      "filas_detalle": 40662,
+      "fichas_cultivo_verificadas": 3488,
       "cultivos_nombre_y_cientifico_distintos": 89,
       "cultivos_catalogo": 346,
       "cultivos_catalogo_con_coincidencia": 92,
@@ -163,8 +163,8 @@
         "Químico Formulado o Sustancia Afín": 3,
         "Ingrediente Activo Grado Técnico (IAGT)": 229
       },
-      "filas_detalle": 6899,
-      "fichas_cultivo_verificadas": 3111,
+      "filas_detalle": 6896,
+      "fichas_cultivo_verificadas": 3100,
       "cultivos_nombre_y_cientifico_distintos": 168,
       "cultivos_catalogo": 346,
       "cultivos_catalogo_con_coincidencia": 171,
@@ -197,8 +197,8 @@
         "Invertebrado": 1,
         "Microbiológico": 1
       },
-      "filas_detalle": 1010,
-      "fichas_cultivo_verificadas": 360,
+      "filas_detalle": 1011,
+      "fichas_cultivo_verificadas": 361,
       "cultivos_nombre_y_cientifico_distintos": 60,
       "cultivos_catalogo": 346,
       "cultivos_catalogo_con_coincidencia": 62,
@@ -215,17 +215,17 @@
         "Cancelado": 16,
         "Suspendido": 1
       },
-      "activos_incluido_uso_restringido": 31,
+      "activos_incluido_uso_restringido": 32,
       "activos_por_tipo": {
-        "Ingrediente Activo Grado Técnico (IAGT)": 5,
+        "Ingrediente Activo Grado Técnico (IAGT)": 6,
         "Químico Formulado o Sustancia Afín": 14,
         "Microbiológico": 2,
         "Botánico": 10
       },
       "registros_con_fichas_cultivo": 26,
-      "registros_sin_fichas_cultivo": 5,
+      "registros_sin_fichas_cultivo": 6,
       "sin_cultivos_por_tipo": {
-        "Ingrediente Activo Grado Técnico (IAGT)": 5
+        "Ingrediente Activo Grado Técnico (IAGT)": 6
       },
       "filas_detalle": 597,
       "fichas_cultivo_verificadas": 235,
@@ -239,21 +239,21 @@
     }
   },
   "sourceHashes": {
-    "nacional_todos_cultivos/fungicidas_nacional_activos_clasificados.csv": "366abada543852e19b5c4ea4443fa50c75ea7b8d8a4c050c0db10c2f5c8d035d",
-    "nacional_todos_cultivos/fungicidas_nacional_detalle_no_tecnicos.csv": "3aa96068f7f298869fe0326af55564485f0407dee7e669d6330de6e92d012aad",
-    "nacional_todos_cultivos/validacion_nacional.json": "280996d835a8ce9448d8cf7407fc31dfa69cc47f70dd232afb6b4c642879ccbd",
-    "herbicidas_todos_cultivos/herbicidas_nacional_activos_clasificados.csv": "b09539c44b55d9fc569582bdfea137cc194956ab5162e8490b5c2557f93114c5",
-    "herbicidas_todos_cultivos/herbicidas_nacional_detalle_no_tecnicos.csv": "e7378035948a66b988a190b3c1daade56d05b94c1b9664ad44d42e9f5686c384",
-    "herbicidas_todos_cultivos/validacion_nacional.json": "afa8b21e29132d13ca50b6ba92e0622cc772e58171912b9339bf3f72b546e1bb",
-    "insecticidas_todos_cultivos/insecticidas_nacional_activos_clasificados.csv": "f179be539ca629c1991de7ccc4711364c8b902b29a38f7a37271454f40f74005",
-    "insecticidas_todos_cultivos/insecticidas_nacional_detalle_no_tecnicos.csv": "9088523838341df729397117971a553136a6903033ad69be99513ba3aedcb3af",
-    "insecticidas_todos_cultivos/validacion_nacional.json": "6aea91bb2a4e3898bf7e74cecabbc009c737770312fecdf83a108989c1933da9",
-    "nematicidas_todos_cultivos/nematicidas_nacional_activos_clasificados.csv": "9317ff0e44d9ebc1034df6d2e927d2f57b0c9107c6da52327ae754c15e350628",
-    "nematicidas_todos_cultivos/nematicidas_nacional_detalle_no_tecnicos.csv": "882537de6db5f30fe0509b9fa4f115119912e1b5a5fe8a42a18cee3e478bf208",
-    "nematicidas_todos_cultivos/validacion_nacional.json": "3a20a5c2a58c6e63362d41fca2da8ad172548a422a3e89131cde399991af1200",
-    "bactericidas_todos_cultivos/bactericidas_nacional_activos_clasificados.csv": "4fc19f3f8f8db806c30c319f6c90a60f61fdf787246671d0a6d8a4d4c14bfb59",
-    "bactericidas_todos_cultivos/bactericidas_nacional_detalle_no_tecnicos.csv": "498f22a0d157427e446dda9b505355e59545918759934dc5af530f84b831db34",
-    "bactericidas_todos_cultivos/validacion_nacional.json": "310fc5762eb902f778c17ee72d3a3b622088d9b13d777ba3a3fe5d21fa3cf29a"
+    "nacional_todos_cultivos/fungicidas_nacional_activos_clasificados.csv": "6ade69634899a5676e76c9354298dfc4391d02d9b85ba2016ee8910dad16e102",
+    "nacional_todos_cultivos/fungicidas_nacional_detalle_no_tecnicos.csv": "7df4608520d9729b709a72b997839f500c2be68e3a642eec4f2b8e082191128c",
+    "nacional_todos_cultivos/validacion_nacional.json": "9844be90f0fdb591fa9c742beba2fd5d040632cf214dab90cce2df4e7ae524bc",
+    "herbicidas_todos_cultivos/herbicidas_nacional_activos_clasificados.csv": "e12fc0729acfa8a4260227dd3f3f67493348ba7ec694127dafaca9a944254c53",
+    "herbicidas_todos_cultivos/herbicidas_nacional_detalle_no_tecnicos.csv": "cc6d7f3e2fa0c5964dad815bf9bfb3047b5d99bd3648eaaa31450ab3418a7efa",
+    "herbicidas_todos_cultivos/validacion_nacional.json": "c24e79a464c27602b1b392c16bfca2a804b192005cff336a2d9d5397f57abc45",
+    "insecticidas_todos_cultivos/insecticidas_nacional_activos_clasificados.csv": "fe44b5a9505cc2243446856ecd763025cc3efefbb2a57e3c9044c98ed8c9710d",
+    "insecticidas_todos_cultivos/insecticidas_nacional_detalle_no_tecnicos.csv": "85f0448de57ac6030abc08c54a85e36ff283173f0644d1c142ae5978b525756d",
+    "insecticidas_todos_cultivos/validacion_nacional.json": "6a5794cb616727f3e06d447f11ed438a02091e236cdc13183a588dec5d7dee06",
+    "nematicidas_todos_cultivos/nematicidas_nacional_activos_clasificados.csv": "04a9f9857f2a544fc3cbc570f2080072a230302025bce0cd66a08074f201d976",
+    "nematicidas_todos_cultivos/nematicidas_nacional_detalle_no_tecnicos.csv": "6ebd44de7c8b9ad0708fcac0a14c603cb4c0e8db2008736fe514233bfb7722be",
+    "nematicidas_todos_cultivos/validacion_nacional.json": "1a75dadd4576e4f3d6b5071b11a22ac1f896a86edd9e1520c8b118a938409850",
+    "bactericidas_todos_cultivos/bactericidas_nacional_activos_clasificados.csv": "09f0385f61e4936487ccc488fd01840f3102f982c05050201b5aa9d06cd2222a",
+    "bactericidas_todos_cultivos/bactericidas_nacional_detalle_no_tecnicos.csv": "52940e49ccf6a0d5c4b5db090ef329547f48474fd31635d41500dfd5ccde0559",
+    "bactericidas_todos_cultivos/validacion_nacional.json": "5d82624ffde8336ff5d392f92e5b71b6ebcf75e4e7f52e4e78162b7db8595b39"
   },
   "reconciliation": {
     "sharedRecords": [
@@ -274,6 +274,7 @@
       "4863",
       "4142",
       "4876",
+      "5500",
       "8702128",
       "3180",
       "870214",
@@ -363,7 +364,7 @@
     "version": "2026",
     "source": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
     "sourceSha256": "18147746e0da078c5e0047a4820cdc00faa09772d7002b84135ee159e589987e",
-    "catalogSha256": "95179e7bf7b3984c2a3c2135abb9bdcd42fc2d0617f18ea0555944e7754f9d1a",
+    "catalogSha256": "00f5d1ff550c3b68b897a8668394fd07297266d9f327a3de8305dccefa00f317",
     "ingredients": 145,
     "assigned": 112,
     "withPubChem": 96
@@ -372,7 +373,7 @@
     "version": "2026",
     "source": "https://hracglobal.com/getdoc.php?file=2026-Herbicide-MoA-Classification-Master-List-without-Molecular-Structures.xlsx",
     "sourceSha256": "44f7b0727c5eb8a726a8631e5a266055b31c849e72f046795d0f94582848b1a2",
-    "catalogSha256": "32ab06edbce0692a7ff4b8e1721bba4db59951dbdd2668ff4fad49179bc1365e",
+    "catalogSha256": "1711d420d1bb768f8e73a2c7edbc7afe2620bad71eebeb2b7debd6f8bb2a144b",
     "entries": 77,
     "assigned": 76,
     "pending": 1
@@ -385,7 +386,7 @@
     "assigned": 96,
     "pending": 16,
     "outsideScope": 28,
-    "catalogSha256": "9c4993fb1b173e7e9bae35108c10ef9af9c0c6c77b48933245c33a528bb295b5"
+    "catalogSha256": "00b1b6bf27af586c7a6bb63d18507a6f3cd8fbd642865db697e47fa2a8c51c10"
   },
   "nematicideIrac": {
     "version": "clasificación interactiva consultada el 1 de diciembre de 2026",
@@ -396,6 +397,6 @@
     "entries": 20,
     "assigned": 16,
     "pending": 4,
-    "catalogSha256": "9f5642847dfbd4d534454aa0e7e13dbe8bc079a300813e3c282552d3ccfad6a4"
+    "catalogSha256": "ee803786bedf681d5f2d5f6a1eaab53e4c13e9a627a2ae75664a9e3c75c2c463"
   }
 }
