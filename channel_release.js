@@ -1,0 +1,1 @@
+window.FITO_CHANNEL_RELEASE={"schemaVersion":"1.0","accepted":false,"channel":"public","releaseId":null,"candidateSha256":"chg-f2d7f9391f2e34a96458","dataSha256":"19a997c9e51d69ce9bd5122c11476062c65b440256b08d1004ddf9e4ee37582d","dataBuiltAt":"2026-12-22T00:05:39+00:00","receiptSha256":null,"event":null};

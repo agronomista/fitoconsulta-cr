@@ -21,6 +21,7 @@ const pestLabel=p=>`${C.missing(p.name)?'Nombre común no informado':p.name} · 
 function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,5000);}
 function initUpdatePanel(){
  const registry=window.FITO_RELEASE_CHANGES;
+ const projection=window.FITO_CHANNEL_RELEASE;
  const legacy=LATEST_UPDATE||data.meta.latestUpdate;
  const legacyEvent=legacy&&legacy.oldTotals&&legacy.newTotals?{
   eventId:'legacy',previousRelease:'Corte anterior',newRelease:'Corte actual',channel:'legacy',
@@ -28,7 +29,12 @@ function initUpdatePanel(){
   totals:{before:legacy.oldTotals,after:legacy.newTotals},
   changes:{sfe:{productsAdded:legacy.addedProducts||[],productsRemoved:legacy.removedProducts||[],productsModified:Object.fromEntries((legacy.changedProducts||[]).map(id=>[id,[]])),crops:{added:[],removed:[],changed:[]},ingredients:{added:[],removed:[],changed:[]},useRowsAdded:legacy.addedUseRows||0,useRowsRemoved:legacy.removedUseRows||0},scientific:{hrac:{added:[],removed:[],changed:[],different:false},frac:{added:[],removed:[],changed:[],different:false},irac:{added:[],removed:[],changed:[],different:false},iracN:{added:[],removed:[],changed:[],different:false}},functional:[],technical:[]}
  }:null;
- const update=registry?.latest||legacyEvent;
+ const candidate=registry?.latest||legacyEvent;
+ const projectionMatches=projection?.schemaVersion==='1.0'&&projection?.accepted===true&&
+  projection?.dataBuiltAt===data.meta?.builtAt&&projection?.event?.dates?.publishedAt&&
+  projection?.event?.channel===projection?.channel&&
+  Object.keys(data.meta?.totals||{}).every(k=>projection?.event?.totals?.after?.[k]===data.meta.totals[k]);
+ const update=projectionMatches?projection.event:candidate;
  if(!update||!update.totals?.before||!update.totals?.after)return;
  const widget=$('update-widget'),panel=$('update-panel'),trigger=$('update-open'),close=$('update-close');
  const delta=key=>(update.totals.after[key]||0)-(update.totals.before[key]||0);
@@ -41,7 +47,11 @@ function initUpdatePanel(){
   if(modified.length)sfeParts.push(`<p>${fmt(modified.length)} producto${modified.length===1?' modificado':'s modificados'}.</p>`);
   if(removed.length)sfeParts.push(`<p>${fmt(removed.length)} producto${removed.length===1?' ausente o retirado':'s ausentes o retirados'}; consulta el detalle del registro.</p>`);
   if(sfe.useRowsAdded||sfe.useRowsRemoved)sfeParts.push(`<p>Usos: ${signed(sfe.useRowsAdded||0)} añadidos y ${signed(-(sfe.useRowsRemoved||0))} ausentes.</p>`);
-  return `<section class="update-section"><h3>Cambios en los datos oficiales del SFE</h3>${sfeParts.join('')||'<p class="update-empty">Sin cambios en datos SFE.</p>'}</section>`;
+  const crops=sfe.crops||{},ingredients=sfe.ingredients||{};
+  const catalogChanges=['added','removed','changed'].some(k=>(crops[k]||[]).length||(ingredients[k]||[]).length);
+  const semanticChanges=added.length||removed.length||modified.length||sfe.useRowsAdded||sfe.useRowsRemoved||catalogChanges;
+  if(catalogChanges)sfeParts.push('<p>También hay cambios semánticos en cultivos o ingredientes.</p>');
+  return `<section class="update-section"><h3>Cambios en los datos oficiales del SFE</h3>${semanticChanges?sfeParts.join(''):'<p class="update-empty">Sin cambios en datos SFE.</p>'}</section>`;
  };
  const sources=Object.values(update.dates.sources||{}).sort();
  $('update-message').innerHTML=`<p><strong>Publicada:</strong> ${h(dateTime(update.dates.publishedAt))}<br><strong>Fuentes consultadas:</strong> ${h(sources.length?date(sources.at(-1)):'No informada')}<br><strong>Última comprobación:</strong> ${h(dateTime(update.dates.lastCheckedAt))}</p><div class="update-stats"><div class="update-stat"><span>Productos registrados</span><strong>${signed(delta('inventory'))}</strong></div><div class="update-stat"><span>Productos con fichas</span><strong>${signed(delta('productsWithUses'))}</strong></div><div class="update-stat"><span>Fichas</span><strong>${signed(delta('uses'))}</strong></div><div class="update-stat"><span>Filas producto–cultivo–plaga</span><strong>${signed(delta('rows'))}</strong></div></div>${renderSfeChanges(update)}`;
